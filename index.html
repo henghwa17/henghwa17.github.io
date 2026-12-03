@@ -8,7 +8,7 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest" crossorigin="anonymous"></script>
     <script>
-        tailwind.config = {
+        if (window.tailwind) tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
@@ -40,21 +40,6 @@
         .editor-content mark.find-hit { background: #fde047; color: inherit; }
         .editor-content mark.find-hit.find-current { background: #fb923c; outline: 2px solid #ea580c; border-radius: 2px; }
         #font-quick-select option, #style-font-family option { font-size: 16px; }
-        /* 새 페이지(쪽 나누기): 화면에서는 종이 사이 틈처럼, 인쇄할 때는 진짜 다음 쪽으로 */
-        .editor-content { counter-reset: fontpage 1; }
-        .editor-content .page-break { counter-increment: fontpage; position: relative; display: flex; align-items: center; justify-content: center;
-            height: 34px; margin: 2.5rem -2rem; background: #f1f5f9; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
-            box-shadow: inset 0 6px 6px -6px rgba(15,23,42,.18), inset 0 -6px 6px -6px rgba(15,23,42,.18); user-select: none; cursor: default; }
-        @media (min-width: 640px) { .editor-content .page-break { margin-left: -3rem; margin-right: -3rem; } }
-        .editor-content .page-break::before { content: "📄 " counter(fontpage) "쪽"; font-size: 12px; font-weight: 600; color: #64748b;
-            background: #fff; padding: 2px 12px; border-radius: 999px; border: 1px solid #e2e8f0; }
-        .editor-content .page-break-del { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 11px; color: #94a3b8;
-            padding: 2px 8px; border-radius: 6px; opacity: 0; transition: opacity .15s; }
-        .editor-content .page-break-del::before { content: "✕ 쪽 나누기 지우기"; }
-        .editor-content .page-break:hover .page-break-del { opacity: 1; }
-        .editor-content .page-break-del:hover { color: #dc2626; background: #fee2e2; }
-        .dark .editor-content .page-break { background: #0f172a; border-color: #334155; }
-        .dark .editor-content .page-break::before { background: #1e293b; border-color: #334155; color: #94a3b8; }
         /* 위첨자(제곱)·아래첨자: Tailwind 기본값을 덮어써서 작고 확실하게 올라가/내려가 보이게 */
         .editor-content sup { font-size: 0.7em; vertical-align: super; line-height: 0; position: static; top: auto; }
         .editor-content sub { font-size: 0.7em; vertical-align: sub; line-height: 0; position: static; bottom: auto; }
@@ -208,7 +193,7 @@
         }
 
         @media print {
-            @page { margin: 2cm; }
+            @page { size: A4; margin: 25.4mm; }
             body * { visibility: hidden; }
             #editor, #editor * { visibility: visible; }
             #editor {
@@ -222,8 +207,10 @@
                 color: black !important;
             }
             .no-print { display: none !important; }
-            #editor .page-break { break-after: page; page-break-after: always; height: 0; margin: 0; border: 0; box-shadow: none; background: none; }
-            #editor .page-break::before, #editor .page-break-del { display: none; }
+            #editor { min-height: 0 !important; }
+            #editor .page-break { break-after: page; page-break-after: always; height: 0 !important; margin: 0 !important; border: 0; box-shadow: none; background: none; }
+            #editor .page-break::before, #editor .page-break::after, #editor .page-break-del { display: none !important; }
+            ::highlight(spell-error), ::highlight(spell-space), ::highlight(spell-note) { text-decoration: none; }
         }
 
         ::-webkit-scrollbar {
@@ -241,7 +228,65 @@
             background: #475569;
         }
     </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-6{bottom:1.5rem}.right-6{right:1.5rem}.top-0{top:0px}.z-30{z-index:30}.z-50{z-index:50}.col-span-full{grid-column:1 / -1}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-4{margin-top:1rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.h-16{height:4rem}.h-3\.5{height:0.875rem}.h-32{height:8rem}.h-4{height:1rem}.h-44{height:11rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.min-h-screen{min-height:100vh}.w-12{width:3rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-full{width:100%}.w-px{width:1px}.max-w-7xl{max-width:80rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.translate-y-20{--tw-translate-y:5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-crosshair{cursor:crosshair}.cursor-pointer{cursor:pointer}.touch-none{touch-action:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-10{grid-template-columns:repeat(10, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-x-3 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.75rem * var(--tw-space-x-reverse));margin-left:calc(0.75rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-purple-200{--tw-border-opacity:1;border-color:rgb(233 213 255 / var(--tw-border-opacity, 1))}.border-purple-600{--tw-border-opacity:1;border-color:rgb(147 51 234 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.border-transparent{border-color:transparent}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-purple-100{--tw-bg-opacity:1;background-color:rgb(243 232 255 / var(--tw-bg-opacity, 1))}.bg-purple-50{--tw-bg-opacity:1;background-color:rgb(250 245 255 / var(--tw-bg-opacity, 1))}.bg-purple-600{--tw-bg-opacity:1;background-color:rgb(147 51 234 / var(--tw-bg-opacity, 1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(203 213 225 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-gradient-to-tr{background-image:linear-gradient(to top right, var(--tw-gradient-stops))}.from-blue-600{--tw-gradient-from:#2563eb var(--tw-gradient-from-position);--tw-gradient-to:rgb(37 99 235 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-indigo-500{--tw-gradient-to:#6366f1 var(--tw-gradient-to-position)}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-2{padding-bottom:0.5rem}.pb-4{padding-bottom:1rem}.pb-6{padding-bottom:1.5rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.tracking-wider{letter-spacing:0.05em}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234 / var(--tw-text-opacity, 1))}.text-purple-700{--tw-text-opacity:1;color:rgb(126 34 206 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.line-through{-webkit-text-decoration-line:line-through;text-decoration-line:line-through}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-blue-500\/30{--tw-shadow-color:rgb(59 130 246 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.hover\:-translate-y-1:hover{--tw-translate-y:-0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-purple-500:hover{--tw-border-opacity:1;border-color:rgb(168 85 247 / var(--tw-border-opacity, 1))}.hover\:border-blue-500:hover{--tw-border-opacity:1;border-color:rgb(59 130 246 / var(--tw-border-opacity, 1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-50:hover{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-purple-100:hover{--tw-bg-opacity:1;background-color:rgb(243 232 255 / var(--tw-bg-opacity, 1))}.hover\:bg-purple-50\/50:hover{background-color:rgb(250 245 255 / 0.5)}.hover\:bg-purple-700:hover{--tw-bg-opacity:1;background-color:rgb(126 34 206 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-200:hover{--tw-bg-opacity:1;background-color:rgb(167 243 208 / var(--tw-bg-opacity, 1))}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.hover\:text-red-500:hover{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.hover\:shadow-xl:hover{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:border-blue-500:focus{--tw-border-opacity:1;border-color:rgb(59 130 246 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234 / var(--tw-text-opacity, 1))}.dark\:block:is(.dark *){display:block}.dark\:hidden:is(.dark *){display:none}.dark\:border-amber-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(146 64 14 / var(--tw-border-opacity, 1))}.dark\:border-blue-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(30 64 175 / var(--tw-border-opacity, 1))}.dark\:border-emerald-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(6 95 70 / var(--tw-border-opacity, 1))}.dark\:border-purple-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(107 33 168 / var(--tw-border-opacity, 1))}.dark\:border-slate-700:is(.dark *){--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.dark\:border-slate-700\/80:is(.dark *){border-color:rgb(51 65 85 / 0.8)}.dark\:border-slate-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.dark\:bg-slate-900:is(.dark *){--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.dark\:bg-amber-900\/40:is(.dark *){background-color:rgb(120 53 15 / 0.4)}.dark\:bg-amber-950\/40:is(.dark *){background-color:rgb(69 26 3 / 0.4)}.dark\:bg-blue-900\/40:is(.dark *){background-color:rgb(30 58 138 / 0.4)}.dark\:bg-blue-900\/50:is(.dark *){background-color:rgb(30 58 138 / 0.5)}.dark\:bg-blue-950\/40:is(.dark *){background-color:rgb(23 37 84 / 0.4)}.dark\:bg-emerald-900\/40:is(.dark *){background-color:rgb(6 78 59 / 0.4)}.dark\:bg-emerald-950\/40:is(.dark *){background-color:rgb(2 44 34 / 0.4)}.dark\:bg-purple-900\/40:is(.dark *){background-color:rgb(88 28 135 / 0.4)}.dark\:bg-purple-950\/40:is(.dark *){background-color:rgb(59 7 100 / 0.4)}.dark\:bg-slate-700:is(.dark *){--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.dark\:bg-slate-800:is(.dark *){--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.dark\:text-slate-100:is(.dark *){--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.dark\:text-amber-300:is(.dark *){--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.dark\:text-amber-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.dark\:text-blue-300:is(.dark *){--tw-text-opacity:1;color:rgb(147 197 253 / var(--tw-text-opacity, 1))}.dark\:text-blue-400:is(.dark *){--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.dark\:text-emerald-300:is(.dark *){--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.dark\:text-emerald-400:is(.dark *){--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.dark\:text-purple-300:is(.dark *){--tw-text-opacity:1;color:rgb(216 180 254 / var(--tw-text-opacity, 1))}.dark\:text-purple-400:is(.dark *){--tw-text-opacity:1;color:rgb(192 132 252 / var(--tw-text-opacity, 1))}.dark\:text-slate-200:is(.dark *){--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.dark\:text-slate-300:is(.dark *){--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.dark\:text-slate-400:is(.dark *){--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.dark\:text-slate-500:is(.dark *){--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.dark\:hover\:bg-amber-900\/60:hover:is(.dark *){background-color:rgb(120 53 15 / 0.6)}.dark\:hover\:bg-blue-900\/60:hover:is(.dark *){background-color:rgb(30 58 138 / 0.6)}.dark\:hover\:bg-emerald-900\/60:hover:is(.dark *){background-color:rgb(6 78 59 / 0.6)}.dark\:hover\:bg-purple-900\/60:hover:is(.dark *){background-color:rgb(88 28 135 / 0.6)}.dark\:hover\:bg-slate-700:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.dark\:hover\:bg-slate-800:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.group:hover .dark\:group-hover\:text-amber-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.group:hover .dark\:group-hover\:text-blue-400:is(.dark *){--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.group:hover .dark\:group-hover\:text-emerald-400:is(.dark *){--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.group:hover .dark\:group-hover\:text-purple-400:is(.dark *){--tw-text-opacity:1;color:rgb(192 132 252 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:block{display:block}.sm\:flex{display:flex}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:p-12{padding:3rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:col-span-3{grid-column:span 3 / span 3}.lg\:col-span-9{grid-column:span 9 / span 9}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}}</style><style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-6{bottom:1.5rem}.right-6{right:1.5rem}.top-0{top:0px}.z-30{z-index:30}.z-50{z-index:50}.col-span-full{grid-column:1 / -1}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-4{margin-top:1rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.h-16{height:4rem}.h-3\.5{height:0.875rem}.h-32{height:8rem}.h-4{height:1rem}.h-44{height:11rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.min-h-screen{min-height:100vh}.w-12{width:3rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-full{width:100%}.w-px{width:1px}.max-w-7xl{max-width:80rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.translate-y-20{--tw-translate-y:5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-crosshair{cursor:crosshair}.cursor-pointer{cursor:pointer}.touch-none{touch-action:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-10{grid-template-columns:repeat(10, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-x-3 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.75rem * var(--tw-space-x-reverse));margin-left:calc(0.75rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.border-purple-200{--tw-border-opacity:1;border-color:rgb(233 213 255 / var(--tw-border-opacity, 1))}.border-purple-600{--tw-border-opacity:1;border-color:rgb(147 51 234 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-purple-100{--tw-bg-opacity:1;background-color:rgb(243 232 255 / var(--tw-bg-opacity, 1))}.bg-purple-50{--tw-bg-opacity:1;background-color:rgb(250 245 255 / var(--tw-bg-opacity, 1))}.bg-purple-600{--tw-bg-opacity:1;background-color:rgb(147 51 234 / var(--tw-bg-opacity, 1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(203 213 225 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-gradient-to-tr{background-image:linear-gradient(to top right, var(--tw-gradient-stops))}.from-blue-600{--tw-gradient-from:#2563eb var(--tw-gradient-from-position);--tw-gradient-to:rgb(37 99 235 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-indigo-500{--tw-gradient-to:#6366f1 var(--tw-gradient-to-position)}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-2{padding-bottom:0.5rem}.pb-4{padding-bottom:1rem}.pb-6{padding-bottom:1.5rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.tracking-wider{letter-spacing:0.05em}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234 / var(--tw-text-opacity, 1))}.text-purple-700{--tw-text-opacity:1;color:rgb(126 34 206 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.line-through{-webkit-text-decoration-line:line-through;text-decoration-line:line-through}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-blue-500\/30{--tw-shadow-color:rgb(59 130 246 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.hover\:-translate-y-1:hover{--tw-translate-y:-0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-blue-500:hover{--tw-border-opacity:1;border-color:rgb(59 130 246 / var(--tw-border-opacity, 1))}.hover\:border-purple-500:hover{--tw-border-opacity:1;border-color:rgb(168 85 247 / var(--tw-border-opacity, 1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-50:hover{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-200:hover{--tw-bg-opacity:1;background-color:rgb(167 243 208 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-purple-100:hover{--tw-bg-opacity:1;background-color:rgb(243 232 255 / var(--tw-bg-opacity, 1))}.hover\:bg-purple-50\/50:hover{background-color:rgb(250 245 255 / 0.5)}.hover\:bg-purple-700:hover{--tw-bg-opacity:1;background-color:rgb(126 34 206 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:text-red-500:hover{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.hover\:shadow-xl:hover{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:border-blue-500:focus{--tw-border-opacity:1;border-color:rgb(59 130 246 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234 / var(--tw-text-opacity, 1))}.dark\:block:is(.dark *){display:block}.dark\:hidden:is(.dark *){display:none}.dark\:border-amber-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(146 64 14 / var(--tw-border-opacity, 1))}.dark\:border-blue-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(30 64 175 / var(--tw-border-opacity, 1))}.dark\:border-emerald-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(6 95 70 / var(--tw-border-opacity, 1))}.dark\:border-purple-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(107 33 168 / var(--tw-border-opacity, 1))}.dark\:border-slate-700:is(.dark *){--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.dark\:border-slate-700\/80:is(.dark *){border-color:rgb(51 65 85 / 0.8)}.dark\:border-slate-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.dark\:bg-slate-900:is(.dark *){--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.dark\:bg-amber-900\/40:is(.dark *){background-color:rgb(120 53 15 / 0.4)}.dark\:bg-amber-950\/40:is(.dark *){background-color:rgb(69 26 3 / 0.4)}.dark\:bg-blue-900\/40:is(.dark *){background-color:rgb(30 58 138 / 0.4)}.dark\:bg-blue-900\/50:is(.dark *){background-color:rgb(30 58 138 / 0.5)}.dark\:bg-blue-950\/40:is(.dark *){background-color:rgb(23 37 84 / 0.4)}.dark\:bg-emerald-900\/40:is(.dark *){background-color:rgb(6 78 59 / 0.4)}.dark\:bg-emerald-950\/40:is(.dark *){background-color:rgb(2 44 34 / 0.4)}.dark\:bg-purple-900\/40:is(.dark *){background-color:rgb(88 28 135 / 0.4)}.dark\:bg-purple-950\/40:is(.dark *){background-color:rgb(59 7 100 / 0.4)}.dark\:bg-slate-700:is(.dark *){--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.dark\:bg-slate-800:is(.dark *){--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.dark\:text-slate-100:is(.dark *){--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.dark\:text-amber-300:is(.dark *){--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.dark\:text-amber-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.dark\:text-blue-300:is(.dark *){--tw-text-opacity:1;color:rgb(147 197 253 / var(--tw-text-opacity, 1))}.dark\:text-blue-400:is(.dark *){--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.dark\:text-emerald-300:is(.dark *){--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.dark\:text-emerald-400:is(.dark *){--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.dark\:text-purple-300:is(.dark *){--tw-text-opacity:1;color:rgb(216 180 254 / var(--tw-text-opacity, 1))}.dark\:text-purple-400:is(.dark *){--tw-text-opacity:1;color:rgb(192 132 252 / var(--tw-text-opacity, 1))}.dark\:text-slate-200:is(.dark *){--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.dark\:text-slate-300:is(.dark *){--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.dark\:text-slate-400:is(.dark *){--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.dark\:text-slate-500:is(.dark *){--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.dark\:hover\:bg-amber-900\/60:hover:is(.dark *){background-color:rgb(120 53 15 / 0.6)}.dark\:hover\:bg-blue-900\/60:hover:is(.dark *){background-color:rgb(30 58 138 / 0.6)}.dark\:hover\:bg-emerald-900\/60:hover:is(.dark *){background-color:rgb(6 78 59 / 0.6)}.dark\:hover\:bg-purple-900\/60:hover:is(.dark *){background-color:rgb(88 28 135 / 0.6)}.dark\:hover\:bg-slate-700:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.dark\:hover\:bg-slate-800:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.group:hover .dark\:group-hover\:text-amber-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.group:hover .dark\:group-hover\:text-blue-400:is(.dark *){--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.group:hover .dark\:group-hover\:text-emerald-400:is(.dark *){--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.group:hover .dark\:group-hover\:text-purple-400:is(.dark *){--tw-text-opacity:1;color:rgb(192 132 252 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:block{display:block}.sm\:flex{display:flex}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:p-12{padding:3rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:col-span-3{grid-column:span 3 / span 3}.lg\:col-span-9{grid-column:span 9 / span 9}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}}</style></head>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-6{bottom:1.5rem}.right-6{right:1.5rem}.top-0{top:0px}.z-30{z-index:30}.z-50{z-index:50}.col-span-full{grid-column:1 / -1}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-4{margin-top:1rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.h-16{height:4rem}.h-3\.5{height:0.875rem}.h-32{height:8rem}.h-4{height:1rem}.h-44{height:11rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.min-h-screen{min-height:100vh}.w-12{width:3rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-full{width:100%}.w-px{width:1px}.max-w-7xl{max-width:80rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.translate-y-20{--tw-translate-y:5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-crosshair{cursor:crosshair}.cursor-pointer{cursor:pointer}.touch-none{touch-action:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-10{grid-template-columns:repeat(10, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-x-3 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.75rem * var(--tw-space-x-reverse));margin-left:calc(0.75rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.border-purple-200{--tw-border-opacity:1;border-color:rgb(233 213 255 / var(--tw-border-opacity, 1))}.border-purple-600{--tw-border-opacity:1;border-color:rgb(147 51 234 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-purple-100{--tw-bg-opacity:1;background-color:rgb(243 232 255 / var(--tw-bg-opacity, 1))}.bg-purple-50{--tw-bg-opacity:1;background-color:rgb(250 245 255 / var(--tw-bg-opacity, 1))}.bg-purple-600{--tw-bg-opacity:1;background-color:rgb(147 51 234 / var(--tw-bg-opacity, 1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(203 213 225 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-gradient-to-tr{background-image:linear-gradient(to top right, var(--tw-gradient-stops))}.from-blue-600{--tw-gradient-from:#2563eb var(--tw-gradient-from-position);--tw-gradient-to:rgb(37 99 235 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-indigo-500{--tw-gradient-to:#6366f1 var(--tw-gradient-to-position)}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-2{padding-bottom:0.5rem}.pb-4{padding-bottom:1rem}.pb-6{padding-bottom:1.5rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.tracking-wider{letter-spacing:0.05em}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234 / var(--tw-text-opacity, 1))}.text-purple-700{--tw-text-opacity:1;color:rgb(126 34 206 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.line-through{-webkit-text-decoration-line:line-through;text-decoration-line:line-through}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-blue-500\/30{--tw-shadow-color:rgb(59 130 246 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.hover\:-translate-y-1:hover{--tw-translate-y:-0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-blue-500:hover{--tw-border-opacity:1;border-color:rgb(59 130 246 / var(--tw-border-opacity, 1))}.hover\:border-purple-500:hover{--tw-border-opacity:1;border-color:rgb(168 85 247 / var(--tw-border-opacity, 1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-50:hover{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-200:hover{--tw-bg-opacity:1;background-color:rgb(167 243 208 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-purple-100:hover{--tw-bg-opacity:1;background-color:rgb(243 232 255 / var(--tw-bg-opacity, 1))}.hover\:bg-purple-50\/50:hover{background-color:rgb(250 245 255 / 0.5)}.hover\:bg-purple-700:hover{--tw-bg-opacity:1;background-color:rgb(126 34 206 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:text-red-500:hover{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.hover\:shadow-xl:hover{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:border-blue-500:focus{--tw-border-opacity:1;border-color:rgb(59 130 246 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234 / var(--tw-text-opacity, 1))}.dark\:block:is(.dark *){display:block}.dark\:hidden:is(.dark *){display:none}.dark\:border-amber-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(146 64 14 / var(--tw-border-opacity, 1))}.dark\:border-blue-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(30 64 175 / var(--tw-border-opacity, 1))}.dark\:border-emerald-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(6 95 70 / var(--tw-border-opacity, 1))}.dark\:border-purple-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(107 33 168 / var(--tw-border-opacity, 1))}.dark\:border-slate-700:is(.dark *){--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.dark\:border-slate-700\/80:is(.dark *){border-color:rgb(51 65 85 / 0.8)}.dark\:border-slate-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.dark\:bg-slate-900:is(.dark *){--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.dark\:bg-amber-900\/40:is(.dark *){background-color:rgb(120 53 15 / 0.4)}.dark\:bg-amber-950\/40:is(.dark *){background-color:rgb(69 26 3 / 0.4)}.dark\:bg-blue-900\/40:is(.dark *){background-color:rgb(30 58 138 / 0.4)}.dark\:bg-blue-900\/50:is(.dark *){background-color:rgb(30 58 138 / 0.5)}.dark\:bg-blue-950\/40:is(.dark *){background-color:rgb(23 37 84 / 0.4)}.dark\:bg-emerald-900\/40:is(.dark *){background-color:rgb(6 78 59 / 0.4)}.dark\:bg-emerald-950\/40:is(.dark *){background-color:rgb(2 44 34 / 0.4)}.dark\:bg-purple-900\/40:is(.dark *){background-color:rgb(88 28 135 / 0.4)}.dark\:bg-purple-950\/40:is(.dark *){background-color:rgb(59 7 100 / 0.4)}.dark\:bg-slate-700:is(.dark *){--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.dark\:bg-slate-800:is(.dark *){--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.dark\:text-slate-100:is(.dark *){--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.dark\:text-amber-300:is(.dark *){--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.dark\:text-amber-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.dark\:text-blue-300:is(.dark *){--tw-text-opacity:1;color:rgb(147 197 253 / var(--tw-text-opacity, 1))}.dark\:text-blue-400:is(.dark *){--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.dark\:text-emerald-300:is(.dark *){--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.dark\:text-emerald-400:is(.dark *){--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.dark\:text-purple-300:is(.dark *){--tw-text-opacity:1;color:rgb(216 180 254 / var(--tw-text-opacity, 1))}.dark\:text-purple-400:is(.dark *){--tw-text-opacity:1;color:rgb(192 132 252 / var(--tw-text-opacity, 1))}.dark\:text-slate-200:is(.dark *){--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.dark\:text-slate-300:is(.dark *){--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.dark\:text-slate-400:is(.dark *){--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.dark\:text-slate-500:is(.dark *){--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.dark\:hover\:bg-amber-900\/60:hover:is(.dark *){background-color:rgb(120 53 15 / 0.6)}.dark\:hover\:bg-blue-900\/60:hover:is(.dark *){background-color:rgb(30 58 138 / 0.6)}.dark\:hover\:bg-emerald-900\/60:hover:is(.dark *){background-color:rgb(6 78 59 / 0.6)}.dark\:hover\:bg-purple-900\/60:hover:is(.dark *){background-color:rgb(88 28 135 / 0.6)}.dark\:hover\:bg-slate-700:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.dark\:hover\:bg-slate-800:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.group:hover .dark\:group-hover\:text-amber-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.group:hover .dark\:group-hover\:text-blue-400:is(.dark *){--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.group:hover .dark\:group-hover\:text-emerald-400:is(.dark *){--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.group:hover .dark\:group-hover\:text-purple-400:is(.dark *){--tw-text-opacity:1;color:rgb(192 132 252 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:block{display:block}.sm\:flex{display:flex}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:p-12{padding:3rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:col-span-3{grid-column:span 3 / span 3}.lg\:col-span-9{grid-column:span 9 / span 9}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}}</style>
+    <style id="font-upgrade-css">
+        :root { --stage-bg: #f1f5f9; }
+        .dark { --stage-bg: #0f172a; }
+        /* ---- A4 종이 ---- */
+        #paper-wrap { width: min(794px, 100%); margin: 0 auto; }
+        #title-bar { background: #fff; border: 1px solid rgba(226,232,240,.8); border-radius: 14px; padding: 14px 20px 4px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(15,23,42,.05); }
+        .dark #title-bar { background: #1e293b; border-color: rgba(51,65,85,.8); }
+        #paper { position: relative; box-sizing: border-box; padding: var(--pady, 96px) var(--padx, 96px); background: #fff; border: 1px solid rgba(226,232,240,.9);
+                 border-radius: 4px; box-shadow: 0 4px 14px rgba(15,23,42,.12); }
+        .dark #paper { background: #1e293b; border-color: #334155; }
+        #paper #editor { min-height: 931px; display: block; }
+        #page-guides { position: absolute; left: 0; right: 0; top: 0; height: 0; pointer-events: none; }
+        .pg-line { position: absolute; left: 0; right: 0; border-top: 1.5px dashed #f59e0b; }
+        .pg-line span { position: absolute; right: 10px; top: -10px; font-size: 11px; line-height: 18px; padding: 0 8px; border-radius: 999px; background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+        .dark .pg-line span { background: #422006; color: #fcd34d; border-color: #78350f; }
+        /* ---- 쪽 나누기: 남은 칸을 채워 다음 쪽 맨 위로 보내요 ---- */
+        #editor .page-break { position: relative; display: block; box-sizing: border-box; height: var(--pb-h, 64px); margin: 0 calc(-1 * var(--padx, 96px));
+            padding: 0; border: 0; background: transparent; user-select: none; cursor: default; }
+        #editor .page-break::after { content: ""; position: absolute; left: 0; right: 0; bottom: var(--pady, 96px); height: var(--gap, 32px); background: var(--stage-bg);
+            box-shadow: inset 0 7px 6px -6px rgba(15,23,42,.28), inset 0 -7px 6px -6px rgba(15,23,42,.28); }
+        #editor .page-break::before { content: "📄 " attr(data-label); position: absolute; z-index: 1; left: 50%; transform: translateX(-50%);
+            bottom: calc(var(--pady, 96px) + (var(--gap, 32px) - 22px) / 2); font-size: 12px; font-weight: 600; line-height: 20px; color: #64748b;
+            background: #fff; padding: 0 12px; border-radius: 999px; border: 1px solid #e2e8f0; }
+        .dark #editor .page-break::before { background: #1e293b; border-color: #334155; color: #94a3b8; }
+        #editor .page-break .page-break-del { position: absolute; z-index: 2; right: 12px; bottom: calc(var(--pady, 96px) + (var(--gap, 32px) - 22px) / 2);
+            font-size: 11px; line-height: 20px; color: #94a3b8; padding: 0 8px; border-radius: 6px; opacity: 0; transition: opacity .15s; }
+        #editor .page-break .page-break-del::before { content: "✕ 쪽 나누기 지우기"; }
+        #editor .page-break:hover .page-break-del { opacity: 1; }
+        #editor .page-break .page-break-del:hover { color: #dc2626; background: #fee2e2; }
+        /* ---- 실시간 맞춤법 밑줄 ---- */
+        ::highlight(spell-error) { text-decoration: underline wavy #ef4444; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+        ::highlight(spell-space) { text-decoration: underline dotted #3b82f6; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+        ::highlight(spell-note)  { text-decoration: underline dashed #f59e0b; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+        #spell-pop { position: fixed; z-index: 60; max-width: 280px; background: #0f172a; color: #fff; border-radius: 12px; padding: 10px 12px; box-shadow: 0 10px 25px rgba(0,0,0,.3); font-size: 12px; }
+        #spell-pop.hidden { display: none; }
+        #spell-pop button { font-size: 12px; border-radius: 8px; padding: 4px 10px; }
+        #spell-pop-fix { background: #059669; color: #fff; }
+        #spell-pop-ignore { background: rgba(255,255,255,.15); color: #fff; }
+        /* ---- 고급 모드 카드 ---- */
+        .adv-switch { width: 42px; height: 24px; border-radius: 999px; background: #cbd5e1; position: relative; transition: background .15s; flex: none; }
+        .adv-switch span { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .15s; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+        .adv-switch[aria-checked="true"] { background: #7c3aed; }
+        .adv-switch[aria-checked="true"] span { transform: translateX(18px); }
+        #adv-options { display: none; }
+        body.adv-on #adv-options { display: block; }
+        #adv-options label { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; margin: 6px 0; cursor: pointer; }
+        #adv-options input { margin-top: 2px; }
+        .adv-btn { font-size: 12px; font-weight: 600; padding: 8px 6px; border-radius: 10px; background: #f5f3ff; color: #6d28d9; }
+        .dark .adv-btn { background: rgba(88,28,135,.35); color: #d8b4fe; }
+        @media (max-width: 640px) { #adv-pill .adv-label { display: none; } #adv-pill { padding: 6px 8px; } }
+        @media (max-width: 640px) { header button[onclick="openExportModal()"] span { display: none; } header button[onclick="goToHome()"] { white-space: nowrap; } }
+        #adv-pill { white-space: nowrap; flex: none; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 999px; border: 1px solid #ddd6fe; color: #6d28d9; background: #f5f3ff; }
+        body.adv-on #adv-pill { background: #7c3aed; color: #fff; border-color: #7c3aed; }
+        .adv-note { font-size: 11px; line-height: 1.4; color: #94a3b8; }
+        .adv-only { display: none; }
+        body.adv-on .adv-only { display: flex; }
+    </style>
+</head>
 <body class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
 
     <!-- 1. DASHBOARD HOME VIEW -->
@@ -359,6 +404,7 @@
                         <span>자동 저장됨</span>
                     </div>
 
+                    <button id="adv-pill" type="button" onclick="toggleAdvMode()" title="고급 모드: 실시간 맞춤법 · 자동 백업 · 문서 점검">🛠️<span class="adv-label">고급 모드</span> <span id="adv-state">OFF</span></button>
                     <button id="editor-theme-toggle" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="moon" aria-hidden="true" class="lucide lucide-moon w-5 h-5 dark:hidden"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg>
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sun" aria-hidden="true" class="lucide lucide-sun w-5 h-5 hidden dark:block"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
@@ -472,6 +518,25 @@
                     </div>
                 </div>
 
+                <!-- 고급 모드 -->
+                <div id="adv-card" class="no-print bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700/80 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">🛠️ 고급 모드</h3>
+                        <button id="adv-switch" class="adv-switch" role="switch" aria-checked="false" aria-label="고급 모드" onclick="toggleAdvMode()"><span></span></button>
+                    </div>
+                    <p class="adv-note">끄면 간단하게, 켜면 안전하게 쓰는 기능이 더해져요.</p>
+                    <div id="adv-options" class="mt-2">
+                        <label><input type="checkbox" data-adv="live"><span>실시간 맞춤법·띄어쓰기 밑줄 <b id="spell-live-badge" class="text-violet-600"></b><br><span class="adv-note">밑줄을 누르면 고쳐 줘요</span></span></label>
+                        <label><input type="checkbox" data-adv="strict"><span>꼼꼼 검사<br><span class="adv-note">반복 낱말 · 조사 띄어쓰기 · 낱자 · 받침 오류</span></span></label>
+                        <label><input type="checkbox" data-adv="backup"><span>자동 백업<br><span class="adv-note">1분마다 기록 (문서마다 30개)</span></span></label>
+                        <label><input type="checkbox" data-adv="browserSpell"><span>영어 오타 밑줄 (브라우저 기능)</span></label>
+                        <div class="grid grid-cols-2 gap-1.5 mt-3">
+                            <button class="adv-btn" onclick="openBackupModal()">🕘 백업 기록</button>
+                            <button class="adv-btn" onclick="openDiagnose()">🩺 문서 점검</button>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Word Counter -->
                 <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700/80 shadow-sm text-xs space-y-2">
                     <div class="flex justify-between text-slate-500">
@@ -483,18 +548,30 @@
                         <span id="stat-chars-no-space" class="font-bold text-slate-700 dark:text-slate-200">0</span>
                     </div>
                     <div class="flex justify-between text-slate-500">
+                        <span>쪽 수 (A4)</span>
+                        <span id="stat-pages" class="font-bold text-slate-700 dark:text-slate-200">1</span>
+                    </div>
+                    <div class="adv-only justify-between text-slate-500">
+                        <span>현재 쪽</span>
+                        <span id="stat-cur-page" class="font-bold text-slate-700 dark:text-slate-200">-</span>
+                    </div>
+                    <div class="flex justify-between text-slate-500">
                         <span>단어 수</span>
                         <span id="stat-words" class="font-bold text-slate-700 dark:text-slate-200">0</span>
                     </div>
                 </div>
             </aside>
 
-            <!-- Editor Document Sheet -->
+            <!-- Editor Document Sheet (A4 종이) -->
             <section class="lg:col-span-9 flex flex-col">
-                <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shadow-md p-8 sm:p-12 flex-1 flex flex-col relative transition-all">
+                <div id="paper-wrap">
+                    <div id="title-bar">
                     <input id="doc-title" type="text" placeholder="제목 없는 문서" value="새 문서" class="w-full text-2xl sm:text-3xl font-extrabold bg-transparent outline-none border-b border-transparent focus:border-blue-500 pb-2 mb-6 text-slate-800 dark:text-slate-100 transition-colors">
-
-                    <div id="editor" contenteditable="true" class="editor-content flex-1 text-slate-800 dark:text-slate-100 text-base leading-relaxed focus:outline-none" spellcheck="false"><br></div>
+                    </div>
+                    <div id="paper">
+                    <div id="editor" contenteditable="true" class="editor-content text-slate-800 dark:text-slate-100 text-base leading-relaxed focus:outline-none" spellcheck="false"><br></div>
+                        <div id="page-guides" class="no-print"></div>
+                    </div>
                     <button type="button" onclick="addNewPage(true)" class="no-print mt-6 w-full py-3 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-600 text-slate-400 hover:text-blue-600 hover:border-blue-400 hover:bg-blue-50/60 dark:hover:bg-slate-700/40 text-sm font-semibold transition-colors" title="문서 맨 끝에 새 페이지를 만들어요 (Ctrl+Enter: 커서 자리에서 나누기)">＋ 새 페이지 추가</button>
                 </div>
             </section>
@@ -905,15 +982,53 @@
                 <button data-spell-mode="spell" class="spell-mode-btn px-3 py-1.5 rounded-full">✏️ 맞춤법</button>
                 <button data-spell-mode="space" class="spell-mode-btn px-3 py-1.5 rounded-full">␣ 띄어쓰기</button>
                 <button data-spell-mode="all" class="spell-mode-btn px-3 py-1.5 rounded-full">🔎 모두</button>
+                <span id="spell-mode-note" class="ml-auto self-center text-[11px] font-normal text-violet-600"></span>
             </div>
             <p id="spell-summary" class="text-xs text-slate-500 py-2"></p>
             <div id="spell-list" class="flex-1 overflow-y-auto space-y-2 pr-1"></div>
-            <p class="text-[11px] text-slate-400 pt-2">※ 인터넷 없이 동작하는 간단한 검사기예요. 자주 틀리는 낱말만 확인하므로 모든 틀린 곳을 찾지는 못해요. 고친 뒤 Ctrl+Z로 되돌릴 수 있어요.</p>
+            <p class="text-[11px] text-slate-400 pt-2">※ 인터넷 없이 동작하는 규칙 검사기예요(약 300개 규칙). 모든 오타를 완벽히 찾을 수는 없지만, 자주 틀리는 것은 대부분 찾아요. 문장이 어색한지는 직접 읽어 보세요. <button onclick="resetIgnoredSpell()" class="underline">그대로 두기 취소</button></p>
             <div class="pt-3 mt-2 border-t border-slate-100 dark:border-slate-700 flex justify-end gap-2">
+                <button id="spell-undo" onclick="undoSpellFix()" class="hidden px-4 py-2 rounded-xl bg-amber-100 text-amber-800 text-sm">↶ 되돌리기</button>
                 <button id="spell-fix-all" onclick="fixAllSpellIssues()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-medium text-sm hover:bg-emerald-700">모두 고치기</button>
                 <button onclick="closeModal('modal-spell')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-sm">닫기</button>
             </div>
         </div>
+    </div>
+
+
+    <!-- MODAL: 백업 기록 -->
+    <div id="modal-backup" class="no-print fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center transition-opacity duration-200 opacity-0 hidden p-4">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-700">
+                <h3 class="font-bold text-lg">🕘 백업 기록</h3>
+                <button onclick="closeModal('modal-backup')" class="text-slate-400 hover:text-slate-600 text-2xl leading-none" aria-label="닫기">×</button>
+            </div>
+            <div id="backup-list" class="flex-1 overflow-y-auto space-y-2 py-3"></div>
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-700 flex justify-end gap-2">
+                <button onclick="makeBackupNow()" class="px-4 py-2 rounded-xl bg-violet-600 text-white text-sm">지금 백업하기</button>
+                <button onclick="closeModal('modal-backup')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-sm">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: 문서 점검 -->
+    <div id="modal-diagnose" class="no-print fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center transition-opacity duration-200 opacity-0 hidden p-4">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-700">
+                <h3 class="font-bold text-lg">🩺 문서 점검</h3>
+                <button onclick="closeModal('modal-diagnose')" class="text-slate-400 hover:text-slate-600 text-2xl leading-none" aria-label="닫기">×</button>
+            </div>
+            <div id="diagnose-list" class="flex-1 overflow-y-auto space-y-2 py-3"></div>
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-700 flex justify-end">
+                <button onclick="closeModal('modal-diagnose')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-sm">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 밑줄 눌렀을 때 뜨는 고치기 말풍선 -->
+    <div id="spell-pop" class="no-print hidden">
+        <p id="spell-pop-why" class="mb-2"></p>
+        <div class="flex gap-2"><button id="spell-pop-fix" type="button"></button><button id="spell-pop-ignore" type="button">그대로 두기</button></div>
     </div>
 
     <!-- 받아쓰기 상태 표시줄 -->
@@ -1070,29 +1185,6 @@
             document.getElementById('home-file-input').click();
         }
 
-        function handleFileImport(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function(evt) {
-                currentDocId = 'doc_' + Date.now();
-                document.getElementById('doc-title').value = file.name.replace(/\.[^/.]+$/, "");
-                const content = evt.target.result;
-
-                if (file.type.includes('html') || content.trim().startsWith('<')) {
-                    document.getElementById('editor').innerHTML = content;
-                } else {
-                    document.getElementById('editor').innerText = content;
-                }
-                handleEditorContentReplaced();
-                openEditorView();
-                updateWordCount();
-                showToast(`'${file.name}' 파일을 불러왔습니다.`);
-            };
-            reader.readAsText(file);
-        }
-
         function scrollToRecentDocs() {
             document.getElementById('recent-docs-section').scrollIntoView({ behavior: 'smooth' });
         }
@@ -1190,11 +1282,12 @@
             if (!currentDocId) currentDocId = 'doc_' + Date.now();
             const title = document.getElementById('doc-title').value.trim() || '제목 없는 문서';
             const editor = document.getElementById('editor');
-            editor.querySelectorAll('mark.find-hit').forEach(unwrapElement);
+            const snapshot = editor.cloneNode(true);
+            snapshot.querySelectorAll('mark.find-hit').forEach((mk) => mk.replaceWith(...mk.childNodes));
             const docData = {
                 id: currentDocId,
                 title: title,
-                content: editor.innerHTML,
+                content: snapshot.innerHTML,
                 updatedAt: new Date().toISOString()
             };
 
@@ -1944,41 +2037,6 @@
             return '<div class="page-break" contenteditable="false" data-new-page="1"><button type="button" class="page-break-del" tabindex="-1" aria-label="쪽 나누기 지우기"></button></div>';
         }
 
-        // toEnd: 문서 맨 끝에 새 페이지 / 아니면 커서 자리에서 나누기
-        function addNewPage(toEnd) {
-            const editor = document.getElementById('editor');
-            openEditorView();
-            if (toEnd) {
-                // 맨 끝의 빈 줄은 정리하고 새 쪽을 붙인다.
-                while (editor.lastChild && ((editor.lastChild.nodeType === Node.TEXT_NODE && !editor.lastChild.data.replaceAll(ZERO_WIDTH_SPACE, '').trim())
-                    || (editor.lastChild.nodeName === 'BR' && editor.childNodes.length > 1))) editor.lastChild.remove();
-                editor.insertAdjacentHTML('beforeend', pageBreakHtml() + '<p><br></p>');
-            } else {
-                restoreEditorSelection();
-                document.execCommand('insertHTML', false, pageBreakHtml() + '<p><br></p>');
-            }
-            const pb = editor.querySelector('.page-break[data-new-page]');
-            if (!pb) return;
-            pb.removeAttribute('data-new-page');
-            let next = pb.nextElementSibling;
-            if (!next || next.classList.contains('page-break') || next.tagName === 'TABLE') {
-                next = document.createElement('p');
-                next.innerHTML = '<br>';
-                pb.after(next);
-            }
-            editor.focus({ preventScroll: true });
-            const range = document.createRange();
-            range.setStart(next, 0);
-            range.collapse(true);
-            const sel = window.getSelection();
-            sel.removeAllRanges();
-            sel.addRange(range);
-            pb.scrollIntoView({ block: 'start', behavior: 'smooth' });
-            commitEditorChange();
-            const pageNo = editor.querySelectorAll('.page-break').length + 1;
-            showToast(`📄 ${pageNo}쪽을 만들었어요. 바로 이어서 써 보세요!`);
-        }
-
         document.addEventListener('DOMContentLoaded', () => {
             const editor = document.getElementById('editor');
             editor?.addEventListener('mousedown', (e) => {
@@ -2024,269 +2082,6 @@
             });
             showHelpSection('start');
         });
-
-        /* ---------- 맞춤법 · 띄어쓰기 검사 (규칙 기반, 오프라인) ---------- */
-        const JONG_N = 4, JONG_L = 8;
-        function jongOf(ch) {
-            const c = (ch || '').charCodeAt(0) - 0xAC00;
-            return c >= 0 && c < 11172 ? c % 28 : -1;
-        }
-        const endsNL = (ch) => ch === '는' || jongOf(ch) === JONG_N || jongOf(ch) === JONG_L;
-
-        // [틀린 말, 바른 말, 설명]
-        const SPELL_WORDS = [
-            ['어떻해', '어떡해', "'어떻게 해'를 줄이면 '어떡해'예요."],
-            ['어떻하', '어떡하', "'어떻게 하-'를 줄이면 '어떡하-'예요."],
-            ['어떡게', '어떻게', "방법을 물을 때는 '어떻게'예요."],
-            ['몇일', '며칠', "'몇 일'이 아니라 '며칠'로 써요."],
-            ['몇 일', '며칠', "'몇 일'이 아니라 '며칠'로 써요."],
-            ['몇칠', '며칠', "'며칠'이 바른 말이에요."],
-            ['금새', '금세', "'금시에'를 줄인 말이라 '금세'예요."],
-            ['왠만', '웬만', "'웬만하다'가 바른 말이에요."],
-            ['왠일', '웬일', "'어찌 된 일'이라는 뜻은 '웬일'이에요."],
-            ['웬지', '왠지', "'왜인지'를 줄인 말이라 '왠지'예요."],
-            ['일부로', '일부러', "'일부러'가 바른 말이에요."],
-            ['바램', '바람', "'바라다'의 명사는 '바람'이에요."],
-            ['설겆이', '설거지', "'설거지'가 바른 말이에요."],
-            ['희안', '희한', "'희한하다'가 바른 말이에요."],
-            ['오랫만', '오랜만', "'오래간만'을 줄인 말이라 '오랜만'이에요."],
-            ['깨끗히', '깨끗이', "'깨끗이'가 바른 말이에요."],
-            ['곰곰히', '곰곰이', "'곰곰이'가 바른 말이에요."],
-            ['일일히', '일일이', "'일일이'가 바른 말이에요."],
-            ['틈틈히', '틈틈이', "'틈틈이'가 바른 말이에요."],
-            ['꼼꼼이', '꼼꼼히', "'꼼꼼히'가 바른 말이에요."],
-            ['솔직이', '솔직히', "'솔직히'가 바른 말이에요."],
-            ['역활', '역할', "'역할'이 바른 말이에요."],
-            ['귀뜸', '귀띔', "'귀띔'이 바른 말이에요."],
-            ['어의없', '어이없', "'어이없다'가 바른 말이에요."],
-            ['어의가 없', '어이가 없', "'어이없다'가 바른 말이에요."],
-            ['구지', '굳이', "'굳이'가 바른 말이에요."],
-            ['궂이', '굳이', "'굳이'가 바른 말이에요."],
-            ['가르키', '가리키', "손가락으로 짚는 것은 '가리키다'예요."],
-            ['제작년', '재작년', "'재작년'이 바른 말이에요."],
-            ['내꺼', '내 거', "'내 거'로 띄어 써요."],
-            ['니꺼', '네 거', "'네 거'로 써요."],
-            ['뵈요', '봬요', "'뵈어요'를 줄이면 '봬요'예요."],
-            ['됬', '됐', "'되었'을 줄이면 '됐'이에요."],
-            ['됄', '될', "'될'이 바른 말이에요."],
-            ['할려고', '하려고', "'-려고'가 바른 말이에요."],
-            ['할려면', '하려면', "'-려면'이 바른 말이에요."],
-            ['갈려고', '가려고', "'-려고'가 바른 말이에요."],
-            ['갈려면', '가려면', "'-려면'이 바른 말이에요."],
-            ['볼려고', '보려고', "'-려고'가 바른 말이에요."],
-            ['먹을려고', '먹으려고', "'-으려고'가 바른 말이에요."],
-            ['읍니다', '습니다', "지금은 '-습니다'로 써요."],
-            ['알맞는', '알맞은', "'알맞은'이 바른 말이에요."],
-            ['걸맞는', '걸맞은', "'걸맞은'이 바른 말이에요."],
-            ['설레임', '설렘', "'설레다'의 명사는 '설렘'이에요."],
-            ['베게', '베개', "'베개'가 바른 말이에요."],
-            ['육계장', '육개장', "'육개장'이 바른 말이에요."],
-            ['떡볶기', '떡볶이', "'떡볶이'가 바른 말이에요."],
-            ['궁시렁', '구시렁', "'구시렁'이 바른 말이에요."],
-            ['닥달', '닦달', "'닦달'이 바른 말이에요."],
-            ['있슴', '있음', "'있음'이 바른 말이에요."],
-            ['없슴', '없음', "'없음'이 바른 말이에요."],
-            ['했슴', '했음', "'했음'이 바른 말이에요."],
-            ['요세', '요새', "'요사이'를 줄이면 '요새'예요."],
-            ['무릎쓰', '무릅쓰', "'무릅쓰다'가 바른 말이에요."],
-            ['어줍잖', '어쭙잖', "'어쭙잖다'가 바른 말이에요."],
-            ['삼가하', '삼가', "'삼가다'가 기본형이라 '삼가 주세요'예요."],
-            ['아니예요', '아니에요', "'아니-'+'-에요'라서 '아니에요'예요."],
-            ['거에요', '거예요', "'거'+'이에요'를 줄이면 '거예요'예요."],
-            ['꺼에요', '거예요', "'거예요'가 바른 말이에요."],
-            ['뭐에요', '뭐예요', "'뭐'+'이에요'를 줄이면 '뭐예요'예요."],
-            ['않돼', '안 돼', "'아니 돼'를 줄인 말이라 '안 돼'예요."],
-            ['않되', '안 되', "'아니 되-'를 줄인 말이라 '안 되-'예요."],
-            ['않해', '안 해', "'아니 해'를 줄인 말이라 '안 해'예요."],
-            ['않했', '안 했', "'아니 했-'을 줄인 말이라 '안 했-'이에요."],
-            ['않하', '안 하', "'아니 하-'를 줄인 말이라 '안 하-'예요."],
-            ['그리고나서', '그러고 나서', "'그러고 나서'가 바른 말이에요."],
-            ['우뢰', '우레', "'우레'가 바른 말이에요."],
-            ['댓가', '대가', "'대가'가 바른 말이에요."],
-            ['갯수', '개수', "'개수'가 바른 말이에요."],
-            ['촛점', '초점', "'초점'이 바른 말이에요."],
-            ['햇님', '해님', "'해님'이 바른 말이에요."],
-            ['윗층', '위층', "뒤가 거센소리(ㅊ)면 '위층'으로 써요."],
-            ['윗쪽', '위쪽', "뒤가 된소리(ㅉ)면 '위쪽'으로 써요."],
-            ['안밖', '안팎', "'안팎'이 바른 말이에요."],
-            ['짜집기', '짜깁기', "'짜깁기'가 바른 말이에요."],
-            ['넓직', '널찍', "'널찍하다'가 바른 말이에요."],
-            ['돼는', '되는', "'되어'로 바꿀 수 없는 자리는 '되'예요."],
-            ['돼고', '되고', "'되어'로 바꿀 수 없는 자리는 '되'예요."],
-            ['돼면', '되면', "'되어'로 바꿀 수 없는 자리는 '되'예요."],
-            ['돼었', '되었', "'되었'이 바른 말이에요."],
-        ];
-
-        const SPELL_RULES = [
-            ...SPELL_WORDS.map(([wrong, right, why]) => ({
-                type: 'spell', re: new RegExp(wrong.replace(/ /g, '[ \\u00a0]'), 'g'), fix: () => right, why,
-            })),
-            { type: 'spell', re: /되(요|서|야)/g, fix: (m, a) => '돼' + a, why: "'되어'로 바꿔 말이 되면 '돼'예요. (되어요 → 돼요)" },
-            { type: 'spell', re: /되도(?!록)/g, fix: () => '돼도', why: "'되어도'를 줄이면 '돼도'예요." },
-            { type: 'spell', re: /왠(?=[  ])/g, fix: () => '웬', why: "'어찌 된, 어떠한'이라는 뜻은 '웬'이에요." },
-            { type: 'spell', re: /([가-힣])이예요/g, fix: (m, a) => jongOf(a) > 0 ? a + '이에요' : null, why: "받침 있는 말 뒤에는 '이에요'를 써요." },
-            { type: 'spell', re: /([가-힣])께(?=요|[^가-힣]|$)/g, fix: (m, a) => jongOf(a) === JONG_L ? a + '게' : null, why: "약속할 때는 '-ㄹ게'로 써요. (할께 → 할게)" },
-            { type: 'spell', re: /([가-힣])꺼(?=야|예|에|다|지|라|니|면|요|[^가-힣]|$)/g, fix: (m, a) => jongOf(a) === JONG_L ? a + ' 거' : null, why: "'것'을 줄인 말은 '거'이고 띄어 써요. (할꺼야 → 할 거야)" },
-
-            { type: 'space', re: /[  ]{2,}/g, fix: () => ' ', why: '띄어쓰기는 한 칸만 해요.' },
-            { type: 'space', re: /([가-힣A-Za-z0-9)])[  ]+([.,!?])/g, fix: (m, a, b) => a + b, why: '문장 부호(. , ! ?)는 앞 글자에 붙여 써요.' },
-            { type: 'space', re: /([.,!?])([가-힣])/g, fix: (m, a, b) => a + ' ' + b, why: '문장 부호 뒤에는 한 칸 띄어요.' },
-            { type: 'space', re: /([가-힣])때문/g, fix: (m, a) => a + ' 때문', why: "'때문'은 앞말과 띄어 써요." },
-            { type: 'space', re: /([가-힣])(것|때|수(?=[  ]?(?:있|없|밖에))|줄(?=[  ]?(?:알|몰))|적(?=이|도|은|[  ]?(?:있|없)))/g,
-              fix: (m, a, b) => {
-                  if (!endsNL(a)) return null;
-                  if ((a + b) === '한때' || (a + b) === '날것' || (a + b) === '물때') return null;
-                  return a + ' ' + b;
-              },
-              why: "'것, 때, 수, 줄, 적'은 앞말과 띄어 써요. (할수 있다 → 할 수 있다)" },
-            { type: 'space', re: /([가-힣])거(?=야|예요|에요|다|지|니|라|면|[  .,!?]|$)/g,
-              fix: (m, a) => endsNL(a) && a !== '이' ? a + ' 거' : null, why: "'거(것)'는 앞말과 띄어 써요. (할거야 → 할 거야)" },
-            { type: 'space', re: /([  ])수(있|없)/g, fix: (m, a, b) => a + '수 ' + b, why: "'수 있다, 수 없다'는 띄어 써요." },
-            { type: 'space', re: /([가-힣])고(있|싶|계)/g, fix: (m, a, b) => a + '고 ' + b, why: "'-고 있다, -고 싶다'는 띄어 써요." },
-            { type: 'space', re: /([가-힣])지(않|못)/g, fix: (m, a, b) => a + '지 ' + b, why: "'-지 않다, -지 못하다'는 띄어 써요." },
-            { type: 'space', re: /는(중|동안)/g, fix: (m, a) => '는 ' + a, why: "'중, 동안'은 앞말과 띄어 써요." },
-            { type: 'space', re: /(?<![가-힣])안(해|했|하|돼|됐|되|될|먹|갈|가|와|왔|갔|좋|싫|들어|봤|줘|줬|웃|울|씻|읽|써)/g,
-              fix: (m, a) => '안 ' + a, why: "'안(아니)'은 뒤 낱말과 띄어 써요. (안돼 → 안 돼)" },
-        ];
-
-        const spell = { mode: 'spell', issues: [], ignored: new Set() };
-
-        function editorTextNodes() {
-            const editor = document.getElementById('editor');
-            const walker = document.createTreeWalker(editor, NodeFilter.SHOW_TEXT);
-            const nodes = [];
-            while (walker.nextNode()) nodes.push(walker.currentNode);
-            return nodes;
-        }
-
-        function scanSpellIssues(mode) {
-            const issues = [];
-            for (const node of editorTextNodes()) {
-                const text = node.data;
-                const taken = [];
-                for (const rule of SPELL_RULES) {
-                    if (mode !== 'all' && rule.type !== mode) continue;
-                    rule.re.lastIndex = 0;
-                    for (const m of text.matchAll(rule.re)) {
-                        const replacement = rule.fix(...m);
-                        if (replacement == null || replacement === m[0]) continue;
-                        const start = m.index, end = m.index + m[0].length;
-                        if (taken.some(([s, e]) => start < e && end > s)) continue; // 겹치는 곳은 다음 검사에서
-                        const key = `${m[0]}→${replacement}`;
-                        if (spell.ignored.has(key)) continue;
-                        taken.push([start, end]);
-                        issues.push({ node, start, end, original: m[0], replacement, why: rule.why, type: rule.type, key });
-                    }
-                }
-            }
-            return issues;
-        }
-
-        function showSpaces(str) { return escapeHtml(str).replace(/[  ]/g, '˽'); }
-
-        function renderSpellIssues() {
-            spell.issues = scanSpellIssues(spell.mode);
-            const titles = { spell: '✏️ 맞춤법 검사', space: '␣ 띄어쓰기 검사', all: '🔎 맞춤법 · 띄어쓰기 검사' };
-            document.getElementById('spell-title').textContent = titles[spell.mode];
-            document.querySelectorAll('#modal-spell .spell-mode-btn').forEach((btn) => {
-                const on = btn.dataset.spellMode === spell.mode;
-                btn.classList.toggle('bg-emerald-600', on);
-                btn.classList.toggle('text-white', on);
-                btn.classList.toggle('bg-slate-100', !on);
-                btn.classList.toggle('dark:bg-slate-700', !on);
-            });
-            const list = document.getElementById('spell-list');
-            const summary = document.getElementById('spell-summary');
-            document.getElementById('spell-fix-all').disabled = !spell.issues.length;
-            document.getElementById('spell-fix-all').classList.toggle('opacity-40', !spell.issues.length);
-            if (!spell.issues.length) {
-                summary.textContent = '';
-                list.innerHTML = '<div class="p-6 text-center text-sm text-slate-500">🎉 고칠 곳을 찾지 못했어요!<br><span class="text-xs">(그래도 한 번 더 소리 내어 읽어 보면 좋아요)</span></div>';
-                return;
-            }
-            summary.textContent = `고칠 곳 ${spell.issues.length}개를 찾았어요. (˽ 는 띄어쓰기 한 칸)`;
-            list.innerHTML = spell.issues.map((it, i) => {
-                const text = it.node.data;
-                const before = text.slice(Math.max(0, it.start - 10), it.start);
-                const after = text.slice(it.end, it.end + 10);
-                const badge = it.type === 'spell'
-                    ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300">맞춤법</span>'
-                    : '<span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-100 text-sky-700 dark:bg-sky-900/50 dark:text-sky-300">띄어쓰기</span>';
-                return `<div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700">
-                    <div class="flex items-center gap-2 text-sm flex-wrap">${badge}
-                        <span class="text-slate-400">…${escapeHtml(before)}</span><span class="spell-old">${showSpaces(it.original)}</span><span class="text-slate-400">${escapeHtml(after)}…</span>
-                        <span>→</span><span class="spell-new">${showSpaces(it.replacement)}</span></div>
-                    <p class="text-xs text-slate-500 mt-1">💡 ${escapeHtml(it.why)}</p>
-                    <div class="flex gap-2 mt-2">
-                        <button onclick="fixSpellIssue(${i})" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs">고치기</button>
-                        <button onclick="showSpellIssue(${i})" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs">문서에서 보기</button>
-                        <button onclick="ignoreSpellIssue(${i})" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs">그대로 두기</button>
-                    </div></div>`;
-            }).join('');
-        }
-
-        function openSpellCheck(mode = 'spell') {
-            openEditorView();
-            stopDictation();
-            spell.mode = mode;
-            spell.ignored.clear();
-            document.getElementById('editor').normalize();
-            renderSpellIssues();
-            const modal = document.getElementById('modal-spell');
-            if (modal.classList.contains('hidden')) toggleModal('modal-spell');
-        }
-
-        function selectSpellIssue(it) {
-            if (!it || !it.node.isConnected || it.node.data.slice(it.start, it.end) !== it.original) return null;
-            const editor = document.getElementById('editor');
-            editor.focus({ preventScroll: true });
-            const range = document.createRange();
-            range.setStart(it.node, it.start);
-            range.setEnd(it.node, it.end);
-            const sel = window.getSelection();
-            sel.removeAllRanges();
-            sel.addRange(range);
-            return range;
-        }
-
-        // insertText 를 써서 Ctrl+Z 로 되돌릴 수 있게 한다.
-        function applySpellIssue(it) {
-            if (!selectSpellIssue(it)) return false;
-            document.execCommand('insertText', false, it.replacement);
-            return true;
-        }
-
-        function fixSpellIssue(i) {
-            if (applySpellIssue(spell.issues[i])) commitEditorChange();
-            document.getElementById('editor').normalize();
-            renderSpellIssues();
-        }
-
-        function showSpellIssue(i) {
-            const range = selectSpellIssue(spell.issues[i]);
-            if (!range) return;
-            range.startContainer.parentElement?.scrollIntoView({ block: 'center', behavior: 'smooth' });
-            closeModal('modal-spell');
-            showToast('파란색으로 표시된 곳이에요. 다시 검사하려면 버튼을 눌러요.');
-        }
-
-        function ignoreSpellIssue(i) {
-            spell.ignored.add(spell.issues[i].key);
-            renderSpellIssues();
-        }
-
-        function fixAllSpellIssues() {
-            let fixed = 0;
-            for (let guard = 0; guard < 1000; guard++) {
-                const [first] = scanSpellIssues(spell.mode);
-                if (!first || !applySpellIssue(first)) break;
-                document.getElementById('editor').normalize();
-                fixed++;
-            }
-            commitEditorChange();
-            renderSpellIssues();
-            showToast(fixed ? `${fixed}곳을 고쳤어요! (Ctrl+Z로 되돌릴 수 있어요)` : '고칠 곳이 없어요.');
-        }
 
         /* ---------- 받아쓰기 (말하면 글자로: 음성 인식) ---------- */
         const dictation = { rec: null, wanted: false, fatal: false };
@@ -2757,7 +2552,7 @@
         }
 
         function updateWordCount() {
-            const text = (document.getElementById('editor').innerText || '').replaceAll(ZERO_WIDTH_SPACE, '');
+            const text = (document.getElementById('editor').innerText || '').replaceAll(ZERO_WIDTH_SPACE, '').replace(/\n+$/, '');
             document.getElementById('stat-chars-all').innerText = text.length;
             document.getElementById('stat-chars-no-space').innerText = text.replace(/\s/g, '').length;
             const words = text.trim().split(/\s+/).filter(Boolean);
@@ -2768,7 +2563,8 @@
             const toast = document.getElementById('toast');
             document.getElementById('toast-message').innerText = msg;
             toast.classList.remove('translate-y-20', 'opacity-0');
-            setTimeout(() => {
+            clearTimeout(showToast.timer);
+            showToast.timer = setTimeout(() => {
                 toast.classList.add('translate-y-20', 'opacity-0');
             }, 2500);
         }
@@ -2885,12 +2681,8 @@
 
         // Floating objects are out of the text flow, so the page has to grow to contain them.
         function updateEditorExtent() {
-            const editor = getEditor();
-            let bottom = 0;
-            editor.querySelectorAll(':scope > [style*="position: absolute"]').forEach((el) => {
-                bottom = Math.max(bottom, el.offsetTop + el.offsetHeight);
-            });
-            editor.style.minHeight = bottom ? `${Math.max(550, bottom + 24)}px` : '';
+            // 떠 있는 개체까지 포함한 높이는 쪽 계산기(layoutPagesNow)가 scrollHeight로 처리합니다.
+            if (typeof schedulePageLayout === 'function') schedulePageLayout();
         }
 
         function getBorderHit(e) {
@@ -4185,4 +3977,895 @@
         }
     </script>
 
+
+    <!-- 맞춤법 규칙 엔진 -->
+    <script>
+/* ================= SpellCore: DOM 없이 글자만 검사하는 규칙 엔진 =================
+   scan(text, {mode:'spell'|'space'|'all', strict:boolean, ignored:Set}) → 고칠 곳 목록
+   각 항목: {start, end, original, replacement(null이면 직접 고쳐야 함), why, type, key}      */
+const SpellCore = (() => {
+    const SP = '[ \\u00a0]';
+    const JONG_N = 4, JONG_L = 8;
+    const jongOf = (ch) => { const c = (ch || '').charCodeAt(0) - 0xAC00; return c >= 0 && c < 11172 ? c % 28 : -1; };
+    const endsNL = (ch) => ch === '는' || jongOf(ch) === JONG_N || jongOf(ch) === JONG_L;
+    const rules = [];
+    const add = (r) => rules.push(r);
+    const words = (list, opt = {}) => list.forEach(([wrong, right, why]) =>
+        add({ type: opt.type || 'spell', strict: !!opt.strict, re: new RegExp(wrong.replace(/ /g, SP), 'g'), fix: () => right, why }));
+
+    /* ---------- 1. 원래 있던 낱말 사전 (오탐이 있던 3개는 아래에서 더 정확하게 다시 넣음) ---------- */
+            const SPELL_WORDS = [
+            ['어떻해', '어떡해', "'어떻게 해'를 줄이면 '어떡해'예요."],
+            ['어떻하', '어떡하', "'어떻게 하-'를 줄이면 '어떡하-'예요."],
+            ['어떡게', '어떻게', "방법을 물을 때는 '어떻게'예요."],
+            ['몇일', '며칠', "'몇 일'이 아니라 '며칠'로 써요."],
+            ['몇 일', '며칠', "'몇 일'이 아니라 '며칠'로 써요."],
+            ['몇칠', '며칠', "'며칠'이 바른 말이에요."],
+            ['금새', '금세', "'금시에'를 줄인 말이라 '금세'예요."],
+            ['왠만', '웬만', "'웬만하다'가 바른 말이에요."],
+            ['왠일', '웬일', "'어찌 된 일'이라는 뜻은 '웬일'이에요."],
+            ['웬지', '왠지', "'왜인지'를 줄인 말이라 '왠지'예요."],
+            ['일부로', '일부러', "'일부러'가 바른 말이에요."],
+            ['바램', '바람', "'바라다'의 명사는 '바람'이에요."],
+            ['설겆이', '설거지', "'설거지'가 바른 말이에요."],
+            ['희안', '희한', "'희한하다'가 바른 말이에요."],
+            ['오랫만', '오랜만', "'오래간만'을 줄인 말이라 '오랜만'이에요."],
+            ['깨끗히', '깨끗이', "'깨끗이'가 바른 말이에요."],
+            ['곰곰히', '곰곰이', "'곰곰이'가 바른 말이에요."],
+            ['일일히', '일일이', "'일일이'가 바른 말이에요."],
+            ['틈틈히', '틈틈이', "'틈틈이'가 바른 말이에요."],
+            ['꼼꼼이', '꼼꼼히', "'꼼꼼히'가 바른 말이에요."],
+            ['솔직이', '솔직히', "'솔직히'가 바른 말이에요."],
+            ['역활', '역할', "'역할'이 바른 말이에요."],
+            ['귀뜸', '귀띔', "'귀띔'이 바른 말이에요."],
+            ['어의없', '어이없', "'어이없다'가 바른 말이에요."],
+            ['어의가 없', '어이가 없', "'어이없다'가 바른 말이에요."],
+            ['구지', '굳이', "'굳이'가 바른 말이에요."],
+            ['궂이', '굳이', "'굳이'가 바른 말이에요."],
+            ['가르키', '가리키', "손가락으로 짚는 것은 '가리키다'예요."],
+            ['제작년', '재작년', "'재작년'이 바른 말이에요."],
+            ['내꺼', '내 거', "'내 거'로 띄어 써요."],
+            ['니꺼', '네 거', "'네 거'로 써요."],
+            ['뵈요', '봬요', "'뵈어요'를 줄이면 '봬요'예요."],
+            ['됬', '됐', "'되었'을 줄이면 '됐'이에요."],
+            ['됄', '될', "'될'이 바른 말이에요."],
+            ['할려고', '하려고', "'-려고'가 바른 말이에요."],
+            ['할려면', '하려면', "'-려면'이 바른 말이에요."],
+            ['갈려고', '가려고', "'-려고'가 바른 말이에요."],
+            ['갈려면', '가려면', "'-려면'이 바른 말이에요."],
+            ['볼려고', '보려고', "'-려고'가 바른 말이에요."],
+            ['먹을려고', '먹으려고', "'-으려고'가 바른 말이에요."],
+            ['읍니다', '습니다', "지금은 '-습니다'로 써요."],
+            ['알맞는', '알맞은', "'알맞은'이 바른 말이에요."],
+            ['걸맞는', '걸맞은', "'걸맞은'이 바른 말이에요."],
+            ['설레임', '설렘', "'설레다'의 명사는 '설렘'이에요."],
+            ['베게', '베개', "'베개'가 바른 말이에요."],
+            ['육계장', '육개장', "'육개장'이 바른 말이에요."],
+            ['떡볶기', '떡볶이', "'떡볶이'가 바른 말이에요."],
+            ['궁시렁', '구시렁', "'구시렁'이 바른 말이에요."],
+            ['닥달', '닦달', "'닦달'이 바른 말이에요."],
+            ['있슴', '있음', "'있음'이 바른 말이에요."],
+            ['없슴', '없음', "'없음'이 바른 말이에요."],
+            ['했슴', '했음', "'했음'이 바른 말이에요."],
+            ['요세', '요새', "'요사이'를 줄이면 '요새'예요."],
+            ['무릎쓰', '무릅쓰', "'무릅쓰다'가 바른 말이에요."],
+            ['어줍잖', '어쭙잖', "'어쭙잖다'가 바른 말이에요."],
+            ['삼가하', '삼가', "'삼가다'가 기본형이라 '삼가 주세요'예요."],
+            ['아니예요', '아니에요', "'아니-'+'-에요'라서 '아니에요'예요."],
+            ['거에요', '거예요', "'거'+'이에요'를 줄이면 '거예요'예요."],
+            ['꺼에요', '거예요', "'거예요'가 바른 말이에요."],
+            ['뭐에요', '뭐예요', "'뭐'+'이에요'를 줄이면 '뭐예요'예요."],
+            ['않돼', '안 돼', "'아니 돼'를 줄인 말이라 '안 돼'예요."],
+            ['않되', '안 되', "'아니 되-'를 줄인 말이라 '안 되-'예요."],
+            ['않해', '안 해', "'아니 해'를 줄인 말이라 '안 해'예요."],
+            ['않했', '안 했', "'아니 했-'을 줄인 말이라 '안 했-'이에요."],
+            ['않하', '안 하', "'아니 하-'를 줄인 말이라 '안 하-'예요."],
+            ['그리고나서', '그러고 나서', "'그러고 나서'가 바른 말이에요."],
+            ['우뢰', '우레', "'우레'가 바른 말이에요."],
+            ['댓가', '대가', "'대가'가 바른 말이에요."],
+            ['갯수', '개수', "'개수'가 바른 말이에요."],
+            ['촛점', '초점', "'초점'이 바른 말이에요."],
+            ['햇님', '해님', "'해님'이 바른 말이에요."],
+            ['윗층', '위층', "뒤가 거센소리(ㅊ)면 '위층'으로 써요."],
+            ['윗쪽', '위쪽', "뒤가 된소리(ㅉ)면 '위쪽'으로 써요."],
+            ['안밖', '안팎', "'안팎'이 바른 말이에요."],
+            ['짜집기', '짜깁기', "'짜깁기'가 바른 말이에요."],
+            ['넓직', '널찍', "'널찍하다'가 바른 말이에요."],
+            ['돼는', '되는', "'되어'로 바꿀 수 없는 자리는 '되'예요."],
+            ['돼고', '되고', "'되어'로 바꿀 수 없는 자리는 '되'예요."],
+            ['돼면', '되면', "'되어'로 바꿀 수 없는 자리는 '되'예요."],
+            ['돼었', '되었', "'되었'이 바른 말이에요."],
+        ];
+    const DROP = new Set(['구지', '궂이', '가르키', '내꺼', '니꺼']);
+    words(SPELL_WORDS.filter(([w]) => !DROP.has(w)));
+    add({ type: 'spell', re: /(?<![가-힣])(구지|궂이)(?=[ \u00a0]?[가-힣])/g, fix: () => '굳이', why: "'굳이'가 바른 말이에요." });
+    add({ type: 'spell', re: /가르키/g, manual: true, why: "'가르키다'는 없는 말이에요. 알려 줄 때는 '가르치다', 손가락으로 짚을 때는 '가리키다'로 써요." });
+    add({ type: 'spell', re: /(?<![가-힣])내꺼/g, fix: () => '내 거', why: "'내 거'로 띄어 써요." });
+    add({ type: 'spell', re: /(?<![가-힣])니꺼/g, fix: () => '네 거', why: "'네 거'로 써요." });
+
+    /* ---------- 2. 새로 넣은 낱말 사전 ---------- */
+    words([
+        ['되뇌이', '되뇌', "'되뇌다'가 기본형이라 '되뇌이다'는 틀려요."],
+        ['헤매이', '헤매', "'헤매다'가 기본형이에요. (헤매이고 → 헤매고)"],
+        ['설레이', '설레', "'설레다'가 기본형이에요. (설레이는 → 설레는)"],
+        ['오랜동안', '오랫동안', "'오랫동안'이 바른 말이에요."],
+        ['어쨋든', '어쨌든', "'어쨌든'이 바른 말이에요."],
+        ['어쨌던', '어쨌든', "'어쨌든'이 바른 말이에요."],
+        ['핑게', '핑계', "'핑계'가 바른 말이에요."],
+        ['희노애락', '희로애락', "'희로애락'이 바른 말이에요."],
+        ['홀홀단신', '혈혈단신', "'혈혈단신'이 바른 말이에요."],
+        ['흉칙', '흉측', "'흉측하다'가 바른 말이에요."],
+        ['해꼬지', '해코지', "'해코지'가 바른 말이에요."],
+        ['허구헌', '허구한', "'허구하다'의 관형형은 '허구한'이에요."],
+        ['오지랍', '오지랖', "'오지랖'이 바른 말이에요."],
+        ['얼키설키', '얼기설기', "'얼기설기'가 바른 말이에요."],
+        ['몹씨', '몹시', "'몹시'가 바른 말이에요."],
+        ['덥썩', '덥석', "'덥석'이 바른 말이에요."],
+        ['멋적', '멋쩍', "'멋쩍다'가 바른 말이에요."],
+        ['비로서', '비로소', "'비로소'가 바른 말이에요."],
+        ['으례', '으레', "'으레'가 바른 말이에요."],
+        ['구렛나루', '구레나룻', "'구레나룻'이 바른 말이에요."],
+        ['구렌나루', '구레나룻', "'구레나룻'이 바른 말이에요."],
+        ['눈쌀', '눈살', "'눈살'이 바른 말이에요."],
+        ['눈꼽', '눈곱', "'눈곱'이 바른 말이에요."],
+        ['낭떨어지', '낭떠러지', "'낭떠러지'가 바른 말이에요."],
+        ['늙으막', '늘그막', "'늘그막'이 바른 말이에요."],
+        ['뒷풀이', '뒤풀이', "뒤가 거센·된소리일 때는 사이시옷이 없어요. '뒤풀이'예요."],
+        ['윗어른', '웃어른', "'웃어른'이 바른 말이에요."],
+        ['숫컷', '수컷', "'수컷'이 바른 말이에요."],
+        ['숫놈', '수놈', "'수놈'이 바른 말이에요."],
+        ['숫소', '수소', "'수소'가 바른 말이에요."],
+        ['숫강아지', '수캉아지', "'수캉아지'가 바른 말이에요."],
+        ['생각컨대', '생각건대', "'생각건대'가 바른 말이에요."],
+        ['추스리', '추스르', "'추스르다'가 기본형이에요."],
+        ['흐리멍텅', '흐리멍덩', "'흐리멍덩하다'가 바른 말이에요."],
+        ['꺼림직', '꺼림칙', "'꺼림칙하다'가 바른 말이에요."],
+        ['뒤쳐지', '뒤처지', "'뒤처지다'가 바른 말이에요."],
+        ['안성마춤', '안성맞춤', "'안성맞춤'이 바른 말이에요."],
+        ['쌍커풀', '쌍꺼풀', "'쌍꺼풀'이 바른 말이에요."],
+        ['괜시리', '괜스레', "'괜스레'가 바른 말이에요."],
+        ['햇갈', '헷갈', "'헷갈리다'가 바른 말이에요."],
+        ['띄여', '띄어', "'띄어'가 바른 말이에요. (띄어쓰기)"],
+        ['사겼', '사귀었', "'사귀다'의 과거는 '사귀었(사귔)'이에요."],
+        ['서슴치', '서슴지', "'서슴다'+'-지'라서 '서슴지'예요."],
+        ['곱배기', '곱빼기', "'곱빼기'가 바른 말이에요."],
+        ['널부러', '널브러', "'널브러지다'가 바른 말이에요."],
+        ['이래뵈도', '이래 봬도', "'이래 봬도'로 띄어 써요."],
+        ['치뤘', '치렀', "'치르다'의 과거는 '치렀'이에요."],
+        ['치뤄', '치러', "'치르다'의 활용은 '치러'예요."],
+        ['치루(?=[고는지며면기])', '치르', "'치르다'가 기본형이에요. (치루고 → 치르고)"],
+        ['담궈', '담가', "'담그다'의 활용은 '담가'예요."],
+        ['담궜', '담갔', "'담그다'의 과거는 '담갔'이에요."],
+        ['담구(?=[고는지며면기])', '담그', "'담그다'가 기본형이에요."],
+        ['잠궈', '잠가', "'잠그다'의 활용은 '잠가'예요."],
+        ['잠궜', '잠갔', "'잠그다'의 과거는 '잠갔'이에요."],
+        ['잠구(?=[고는지며면기])', '잠그', "'잠그다'가 기본형이에요."],
+        ['찌게', '찌개', "'찌개'가 바른 말이에요."],
+        ['쭈꾸미', '주꾸미', "'주꾸미'가 바른 말이에요."],
+        ['짬봉', '짬뽕', "'짬뽕'이 바른 말이에요."],
+        ['뜨게질', '뜨개질', "'뜨개질'이 바른 말이에요."],
+        ['숨박꼭질', '숨바꼭질', "'숨바꼭질'이 바른 말이에요."],
+        ['나무잎', '나뭇잎', "'나뭇잎'이 바른 말이에요."],
+        ['깨잎', '깻잎', "'깻잎'이 바른 말이에요."],
+        ['아랫층', '아래층', "뒤가 거센소리(ㅊ)면 '아래층'으로 써요."],
+        ['아랫쪽', '아래쪽', "뒤가 된소리(ㅉ)면 '아래쪽'으로 써요."],
+        ['뒷쪽', '뒤쪽', "뒤가 된소리(ㅉ)면 '뒤쪽'으로 써요."],
+        ['수도물', '수돗물', "'수돗물'이 바른 말이에요."],
+        ['등교길', '등굣길', "'등굣길'이 바른 말이에요."],
+        ['하교길', '하굣길', "'하굣길'이 바른 말이에요."],
+        ['그렇치', '그렇지', "'그렇지'가 바른 말이에요."],
+        ['그렇찮', '그렇잖', "'그렇잖다'(그렇지 않다)가 바른 말이에요."],
+        ['괜찬', '괜찮', "'괜찮다'가 바른 말이에요."],
+        ['괜찮어', '괜찮아', "'괜찮아'가 바른 말이에요."],
+        ['함니다', '합니다', "'합니다'가 바른 말이에요."],
+        ['됨니다', '됩니다', "'됩니다'가 바른 말이에요."],
+        ['임니다', '입니다', "'입니다'가 바른 말이에요."],
+        ['슴니다', '습니다', "'-습니다'가 바른 말이에요."],
+        ['잇습니다', '있습니다', "'있습니다'가 바른 말이에요."],
+        ['(?<=[하주가오보드])세여', '세요', "'-세요'가 바른 말이에요."],
+        ['어느듯', '어느덧', "'어느덧'이 바른 말이에요."],
+        ['왠걸', '웬걸', "'웬걸'이 바른 말이에요."],
+        ['불리우', '불리', "'불리다'가 기본형이에요. (불리우는 → 불리는)"],
+        ['아뭏든', '아무튼', "'아무튼'이 바른 말이에요."],
+        ['아무조록', '아무쪼록', "'아무쪼록'이 바른 말이에요."],
+        ['맞딱뜨', '맞닥뜨', "'맞닥뜨리다'가 바른 말이에요."],
+        ['일찌기', '일찍이', "'일찍이'가 바른 말이에요."],
+        ['꽃봉우리', '꽃봉오리', "'꽃봉오리'가 바른 말이에요."],
+        ['건데기', '건더기', "'건더기'가 바른 말이에요."],
+        ['찌거기', '찌꺼기', "'찌꺼기'가 바른 말이에요."],
+        ['어슴프레', '어슴푸레', "'어슴푸레'가 바른 말이에요."],
+        ['아지랭이', '아지랑이', "'아지랑이'가 바른 말이에요."],
+        ['미류나무', '미루나무', "'미루나무'가 바른 말이에요."],
+        ['두루뭉실', '두루뭉술', "'두루뭉술'이 바른 말이에요."],
+        ['밑둥', '밑동', "'밑동'이 바른 말이에요."],
+        ['입사귀', '잎사귀', "'잎사귀'가 바른 말이에요."],
+        ['깡총깡총', '깡충깡충', "'깡충깡충'이 바른 말이에요."],
+        ['오똑이', '오뚝이', "'오뚝이'가 바른 말이에요."],
+        ['부억', '부엌', "'부엌'이 바른 말이에요."],
+        ['어깨넓이', '어깨너비', "길이를 말할 때는 '너비'를 써요. '어깨너비'예요."],
+        ['몸무개', '몸무게', "'몸무게'가 바른 말이에요."],
+        ['발자욱', '발자국', "'발자국'이 바른 말이에요."],
+        ['모자르', '모자라', "'모자라다'가 바른 말이에요."],
+        ['뿐만아니라', '뿐만 아니라', "'뿐만 아니라'로 띄어 써요."],
+        ['뿐아니라', '뿐 아니라', "'뿐 아니라'로 띄어 써요."],
+        ['마음데로', '마음대로', "'-대로'가 바른 말이에요."],
+        ['맘데로', '맘대로', "'-대로'가 바른 말이에요."],
+        ['같애', '같아', "'같아'가 바른 말이에요."],
+        ['좋와', '좋아', "'좋아'가 바른 말이에요."],
+    ]);
+    // -이 / -히 (같은 말이 겹친 낱말은 -이, 그 밖에는 대개 -히)
+    ['간간', '번번', '나날', '겹겹', '집집', '샅샅', '곳곳', '알알', '첩첩', '낱낱'].forEach((w) =>
+        words([[w + '히', w + '이', "같은 말이 겹친 낱말(간간이·번번이·겹겹이…)은 '-이'로 끝나요."]]));
+    ['당당', '분명', '확실', '간단', '조용', '가만', '열심', '천천', '정확', '고요', '꾸준', '나란', '철저', '특별',
+     '과감', '편안', '넉넉', '충분', '완전', '자세', '간략', '당연', '엄격', '명확', '신속', '묵묵'].forEach((w) =>
+        words([[w + '이(?![가-힣])', w + '히', "'-하다'가 붙는 말은 대개 '-히'로 끝나요."]]));
+    // 외래어 표기
+    words([
+        ['케잌', '케이크', "외래어 표기는 '케이크'예요."], ['케익', '케이크', "외래어 표기는 '케이크'예요."],
+        ['초콜렛', '초콜릿', "외래어 표기는 '초콜릿'이에요."], ['컨셉트', '콘셉트', "외래어 표기는 '콘셉트'예요."],
+        ['컨셉', '콘셉트', "외래어 표기는 '콘셉트'예요."], ['쥬스', '주스', "외래어 표기는 '주스'예요."],
+        ['악세사리', '액세서리', "외래어 표기는 '액세서리'예요."], ['메세지', '메시지', "외래어 표기는 '메시지'예요."],
+        ['후라이', '프라이', "외래어 표기는 '프라이'예요."], ['쇼파', '소파', "외래어 표기는 '소파'예요."],
+        ['써비스', '서비스', "외래어 표기는 '서비스'예요."], ['돈까스', '돈가스', "외래어 표기는 '돈가스'예요."],
+        ['바베큐', '바비큐', "외래어 표기는 '바비큐'예요."], ['로보트', '로봇', "외래어 표기는 '로봇'이에요."],
+        ['레이져', '레이저', "외래어 표기는 '레이저'예요."], ['블럭', '블록', "외래어 표기는 '블록'이에요."],
+        ['텔레비젼', '텔레비전', "외래어 표기는 '텔레비전'이에요."], ['비젼', '비전', "외래어 표기는 '비전'이에요."],
+        ['화이팅', '파이팅', "외래어 표기는 '파이팅'이에요."], ['카페라떼', '카페라테', "외래어 표기는 '카페라테'예요."],
+        ['카라멜', '캐러멜', "외래어 표기는 '캐러멜'이에요."], ['엑센트', '액센트', "외래어 표기는 '액센트'예요."],
+        ['아울렛', '아웃렛', "외래어 표기는 '아웃렛'이에요."], ['렌타카', '렌터카', "외래어 표기는 '렌터카'예요."],
+        ['라이타', '라이터', "외래어 표기는 '라이터'예요."], ['레포트', '리포트', "외래어 표기는 '리포트'예요."],
+        ['째즈', '재즈', "외래어 표기는 '재즈'예요."], ['밧데리', '배터리', "외래어 표기는 '배터리'예요."],
+        ['쏘세지', '소시지', "외래어 표기는 '소시지'예요."], ['소세지', '소시지', "외래어 표기는 '소시지'예요."],
+        ['플랭카드', '플래카드', "외래어 표기는 '플래카드'예요."], ['프렌차이즈', '프랜차이즈', "외래어 표기는 '프랜차이즈'예요."],
+        ['컨텐츠', '콘텐츠', "외래어 표기는 '콘텐츠'예요."], ['미스테리', '미스터리', "외래어 표기는 '미스터리'예요."],
+        ['리모콘', '리모컨', "외래어 표기는 '리모컨'이에요."], ['썬그라스', '선글라스', "외래어 표기는 '선글라스'예요."],
+        ['쉐이크', '셰이크', "외래어 표기는 '셰이크'예요."], ['쉐프', '셰프', "외래어 표기는 '셰프'예요."],
+        ['캐쥬얼', '캐주얼', "외래어 표기는 '캐주얼'이에요."], ['카톨릭', '가톨릭', "외래어 표기는 '가톨릭'이에요."],
+        ['스넥', '스낵', "외래어 표기는 '스낵'이에요."],
+    ]);
+
+    /* ---------- 3. 규칙(글자 모양으로 찾는 것) ---------- */
+    add({ type: 'spell', re: /되(요|서|야)/g, fix: (m, a) => '돼' + a, why: "'되어'로 바꿔 말이 되면 '돼'예요. (되어요 → 돼요)" });
+    add({ type: 'spell', re: /되도(?!록)/g, fix: () => '돼도', why: "'되어도'를 줄이면 '돼도'예요." });
+    add({ type: 'spell', re: /왠(?=[ \u00a0])/g, fix: () => '웬', why: "'어찌 된, 어떠한'이라는 뜻은 '웬'이에요." });
+    add({ type: 'spell', re: /([가-힣])이예요/g, fix: (m, a) => jongOf(a) > 0 ? a + '이에요' : null, why: "받침 있는 말 뒤에는 '이에요'를 써요." });
+    add({ type: 'spell', re: /(나|저|너|누구|어디|여기|거기|이거|그거|저거|뭐|무엇)에요/g, fix: (m, a) => a + '예요',
+          why: "받침 없는 말 뒤에는 '예요'를 써요. (여기에요 → 여기예요)" });
+    add({ type: 'spell', re: /([가-힣])께(?=요|[^가-힣]|$)/g, fix: (m, a) => jongOf(a) === JONG_L ? a + '게' : null, why: "약속할 때는 '-ㄹ게'로 써요. (할께 → 할게)" });
+    add({ type: 'spell', re: /([가-힣])꺼(?=야|예|에|다|지|라|니|면|요|[^가-힣]|$)/g, fix: (m, a) => jongOf(a) === JONG_L ? a + ' 거' : null, why: "'것'을 줄인 말은 '거'이고 띄어 써요. (할꺼야 → 할 거야)" });
+    add({ type: 'spell', re: /([가-힣])셧(?=어|습|나|는|고|지|요|다(?!운)|[ \u00a0.,!?]|$)/g, fix: (m, a) => a + '셨', why: "높임의 과거는 '-셨'이에요. (하셧다 → 하셨다)" });
+    add({ type: 'spell', re: /(하|되|가|오|보|주|먹|입|쓰|읽|알|모르|있|없|같|했|았|었)겟(?=습|어|다|지|네|는|고|니|구|죠|[ \u00a0.,!?]|$)/g, fix: (m, a) => a + '겠', why: "'-겠'이 바른 말이에요. (하겟습니다 → 하겠습니다)" });
+    add({ type: 'spell', re: /([갓왓햇봣])(?=다|어|는데|습니다|지만|던|으니|네요|거든|잖)/g, fix: (m, a) => ({ 갓: '갔', 왓: '왔', 햇: '했', 봣: '봤' })[a], why: "지난 일은 받침이 'ㅆ'이에요. (햇다 → 했다)" });
+    add({ type: 'spell', re: /([가-힣])엇(?=다|어|던|는|습|고|지|[ \u00a0.,!?]|$)/g, fix: (m, a) => jongOf(a) === 20 ? a + '었' : null, why: "'-었-'이 바른 말이에요. (했엇다 → 했었다)" });
+    add({ type: 'spell', strict: true, re: /([가-힣])를(?![가-힣])/g, fix: (m, a) => jongOf(a) > 0 ? a + '을' : null, why: "받침 있는 말 뒤에는 '을'을 써요. (책를 → 책을)" });
+
+    add({ type: 'space', re: /(?<=\S)[ \u00a0]{2,}(?=\S)/g, fix: () => ' ', why: '띄어쓰기는 한 칸만 해요.' });
+    add({ type: 'space', re: /([가-힣A-Za-z0-9)])[ \u00a0]+([.,!?])/g, fix: (m, a, b) => a + b, why: '문장 부호(. , ! ?)는 앞 글자에 붙여 써요.' });
+    add({ type: 'space', re: /([.,!?])([가-힣])/g, fix: (m, a, b) => a + ' ' + b, why: '문장 부호 뒤에는 한 칸 띄어요.' });
+    add({ type: 'space', re: /,{2,}/g, fix: () => ',', why: '쉼표가 겹쳐 있어요.' });
+    add({ type: 'space', re: /(?<![.…])\.\.(?!\.)/g, fix: () => '.', why: '마침표가 두 번 찍혔어요. (줄임표는 점 세 개)' });
+    add({ type: 'space', re: /\([ \u00a0]+(?=\S)/g, fix: () => '(', why: '여는 괄호 바로 뒤는 붙여 써요.' });
+    add({ type: 'space', re: /(?<=\S)[ \u00a0]+\)/g, fix: () => ')', why: '닫는 괄호 바로 앞은 붙여 써요.' });
+    add({ type: 'space', re: /([가-힣])때문/g, fix: (m, a) => a + ' 때문', why: "'때문'은 앞말과 띄어 써요." });
+
+    // 것·때·수·줄·적 (ㄴ/ㄹ 뒤 의존 명사). '기본적이다'처럼 '-적'이 붙은 말은 건드리지 않도록 '있/없'이 이어질 때만 봐요.
+    const EXEMPT = new Set(['한때', '날것', '물때', '별것', '단것', '인적', '선적']);
+    add({ type: 'space',
+          re: /([가-힣])(것|때|수(?=[ \u00a0]?(?:있|없(?!이)|밖에))|줄(?=[ \u00a0]?(?:알|몰))|적(?=(?:이|도|은|만)?[ \u00a0]?(?:있|없)))/g,
+          fix: (m, a, b) => (!endsNL(a) || EXEMPT.has(a + b)) ? null : a + ' ' + b,
+          why: "'것, 때, 수, 줄, 적'은 앞말과 띄어 써요. (할수 있다 → 할 수 있다)" });
+    add({ type: 'space', re: /([가-힣])거(?=야|예요|에요|다|지|니|라|면|[ \u00a0.,!?]|$)/g,
+          fix: (m, a) => endsNL(a) && a !== '이' ? a + ' 거' : null, why: "'거(것)'는 앞말과 띄어 써요. (할거야 → 할 거야)" });
+    add({ type: 'space', re: /([ \u00a0])수(있|없(?!이))/g, fix: (m, a, b) => a + '수 ' + b, why: "'수 있다, 수 없다'는 띄어 써요." });
+    add({ type: 'space', re: /수[ \u00a0]밖에/g, fix: () => '수밖에', why: "'-ㄹ 수밖에'는 붙여 써요. (할 수밖에 없다)" });
+    add({ type: 'space', re: /([가-힣])고(있|싶|계)/g, fix: (m, a, b) => a + '고 ' + b, why: "'-고 있다, -고 싶다'는 띄어 써요." });
+    add({ type: 'space', re: /([가-힣])지(않|못)/g, fix: (m, a, b) => a + '지 ' + b, why: "'-지 않다, -지 못하다'는 띄어 써요." });
+    add({ type: 'space', re: /는(중|동안)/g, fix: (m, a) => '는 ' + a, why: "'중, 동안'은 앞말과 띄어 써요." });
+    add({ type: 'space', re: /(?<![가-힣])안(해|했|하|돼|됐|되|될|먹|갈|가|와|왔|갔|좋|싫|들어|봤|줘|줬|웃|울|씻|읽|써)/g,
+          fix: (m, a) => '안 ' + a, why: "'안(아니)'은 뒤 낱말과 띄어 써요. (안돼 → 안 돼)" });
+    add({ type: 'space', re: /([해하가와봐줘써서어아여나다차타자사])야(되|돼|됐|됩|된)/g, fix: (m, a, b) => a + '야 ' + b,
+          why: "'-어야 되다'는 띄어 써요. (해야되다 → 해야 되다)" });
+    add({ type: 'space', re: /여러(가지|번|개|명|곳|날|차례|종류|사람|나라|군데)/g, fix: (m, a) => '여러 ' + a, why: "'여러'는 뒤 낱말과 띄어 써요. (여러가지 → 여러 가지)" });
+    add({ type: 'space', re: /몇(번째|번|명|개월|개|가지|시간|시|살|년|월|주일|주|분|달|권|마리|장|대|층|자루|벌|켤레|잔|병|그릇)/g,
+          fix: (m, a) => '몇 ' + a, why: "'몇'은 뒤 낱말과 띄어 써요. (몇번 → 몇 번)" });
+    add({ type: 'space', re: /(첫|두|세|네|다섯|여섯|일곱|여덟|아홉|열)번(째)?/g, fix: (m, a, b) => a + ' 번' + (b || ''), why: "'번, 번째'는 앞의 수와 띄어 써요. (첫번째 → 첫 번째)" });
+    add({ type: 'space', re: /가능한한/g, fix: () => '가능한 한', why: "'가능한 한'으로 띄어 써요." });
+    add({ type: 'space', re: /아무[ \u00a0]것/g, fix: () => '아무것', why: "'아무것'은 붙여 써요." });
+    add({ type: 'space', re: /(?<![가-힣])(이|그|저)[ \u00a0](곳|것)/g, fix: (m, a, b) => a + b, why: "'이것·그것·저것·이곳·그곳·저곳'은 한 낱말이라 붙여 써요." });
+    add({ type: 'space', re: /(?<![가-힣])그[ \u00a0]동안/g, fix: () => '그동안', why: "'그동안'은 한 낱말이라 붙여 써요." });
+    add({ type: 'space', re: /(?<![가-힣])(그|이|저)[ \u00a0]때(?!문)/g, fix: (m, a) => a + '때', why: "'그때·이때·저때'는 한 낱말이라 붙여 써요." });
+
+    /* ---------- 4. '꼼꼼 검사'(고급 모드)에서만 보는 것 ---------- */
+    add({ type: 'space', strict: true, re: /([가-힣])[ \u00a0](에서|에게|까지|부터|처럼|마다|조차|께서|한테)(?=[은는도만의요이를야라서]?(?![가-힣]))/g,
+          fix: (m, a, b) => a + b, why: "조사는 앞말에 붙여 써요. (집 에서 → 집에서)" });
+    add({ type: 'space', strict: true, re: /([가-힣])[ \u00a0](입니다|입니까|이에요|예요)(?![가-힣])/g,
+          fix: (m, a, b) => a + b, why: "'-입니다, -이에요'는 앞말에 붙여 써요. (책 입니다 → 책입니다)" });
+    add({ type: 'space', strict: true, re: /(?<![가-힣])([가-힣]{2,})[ \u00a0]+\1(?![가-힣])/g, fix: (m, a) => a,
+          why: '같은 낱말이 연달아 두 번 나왔어요. (강조하려는 것이라면 그대로 두세요)' });
+    add({ type: 'spell', strict: true, manual: true, re: /[가-힣][ㅏ-ㅣ]/g, why: '낱자 모음이 남아 있어요. 입력하다가 글자가 끊긴 것은 아닌지 확인해 보세요.' });
+    add({ type: 'spell', strict: true, manual: true, re: /(?<=[가-힣])[ㄱㄴㄷㄹㅁㅂㅅㅈㅊㅌㅍㄲㄸㅃㅆㅉㅇ](?![ㄱ-ㅎㅏ-ㅣ가-힣])/g, why: '낱자 자음이 남아 있어요. 입력하다가 글자가 끊긴 것은 아닌지 확인해 보세요.' });
+
+    function scan(text, opt = {}) {
+        const mode = opt.mode || 'all', strict = !!opt.strict, ignored = opt.ignored || new Set();
+        const out = [], taken = [];
+        for (const rule of rules) {
+            if (mode !== 'all' && rule.type !== mode) continue;
+            if (rule.strict && !strict) continue;
+            rule.re.lastIndex = 0;
+            for (const m of text.matchAll(rule.re)) {
+                const replacement = rule.manual ? null : rule.fix(...m);
+                if (!rule.manual && (replacement == null || replacement === m[0])) continue;
+                const start = m.index, end = m.index + m[0].length;
+                if (end === start) continue;
+                if (taken.some(([s, e]) => start < e && end > s)) continue; // 겹치는 곳은 먼저 찾은 것만
+                const key = `${m[0]}→${replacement}`;
+                if (ignored.has(key)) continue;
+                taken.push([start, end]);
+                out.push({ start, end, original: m[0], replacement, why: rule.why, type: rule.type, key, strict: !!rule.strict });
+            }
+        }
+        return out.sort((a, b) => a.start - b.start);
+    }
+    return { scan, rules };
+})();
+
+    </script>
+    <!-- 보강 모듈 -->
+    <script>
+/* ======================================================================
+   폰트 에디터 보강 모듈: 맞춤법 화면 · A4 쪽 배치 · 고급 모드 · 안전 붙여넣기 · 백업
+   ====================================================================== */
+const $id = (id) => document.getElementById(id);
+
+/* ---------- 설정(고급 모드) ---------- */
+const ADV = { on: false, live: true, strict: true, backup: true, browserSpell: false };
+function loadAdv() { try { Object.assign(ADV, JSON.parse(localStorage.getItem('font_adv') || '{}')); } catch (e) { /* 무시 */ } }
+function saveAdv() { try { localStorage.setItem('font_adv', JSON.stringify(ADV)); } catch (e) { /* 무시 */ } }
+
+/* ======================= 1. 안전하게 걸러내기(붙여넣기·불러오기) ======================= */
+const SANITIZE = (() => {
+    const DROP = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'LINK', 'META', 'FORM', 'INPUT', 'TEXTAREA', 'SELECT',
+        'NOSCRIPT', 'TEMPLATE', 'BASE', 'TITLE', 'HEAD', 'SVG', 'MATH', 'AUDIO', 'VIDEO', 'CANVAS', 'FRAME', 'FRAMESET']);
+    const KEEP = new Set(['A', 'B', 'STRONG', 'I', 'EM', 'U', 'S', 'STRIKE', 'DEL', 'SUB', 'SUP', 'BR', 'P', 'DIV', 'SPAN', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6',
+        'UL', 'OL', 'LI', 'BLOCKQUOTE', 'PRE', 'CODE', 'HR', 'TABLE', 'THEAD', 'TBODY', 'TFOOT', 'TR', 'TD', 'TH', 'COLGROUP', 'COL',
+        'IMG', 'MARK', 'FONT', 'SMALL', 'BUTTON', 'CAPTION']);
+    const CLASSES = new Set(['page-break', 'page-break-del', 'note-box', 'check-list', 'style-solid', 'style-dashed', 'style-dotted', 'style-double', 'stamp-badge', 'stamp-image']);
+    const STRICT_STYLES = new Set(['color', 'background-color', 'background', 'font-family', 'font-size', 'font-weight', 'font-style',
+        'text-decoration', 'text-decoration-line', 'text-align', 'letter-spacing', 'vertical-align']);
+    const okUrl = (v, img) => /^(https?:|mailto:|#)/i.test(v) || (img && /^(data:image\/|blob:)/i.test(v));
+    function cleanStyle(style, strict) {
+        const out = [];
+        for (const part of (style || '').split(';')) {
+            const i = part.indexOf(':'); if (i < 0) continue;
+            const prop = part.slice(0, i).trim().toLowerCase(), val = part.slice(i + 1).trim();
+            if (!prop || /expression\s*\(|javascript:|url\s*\(\s*['"]?\s*(javascript|data:text)/i.test(val)) continue;
+            if (strict) {
+                if (!STRICT_STYLES.has(prop)) continue;
+                if (prop === 'background' && !/^(#|rgb|hsl|[a-z]+$)/i.test(val)) continue;
+                if (prop === 'font-size') { const px = parseFloat(val); if (/pt$/i.test(val)) { if (!(px >= 7 && px <= 72)) continue; } else if (/px$/i.test(val)) { if (!(px >= 9 && px <= 96)) continue; } else continue; }
+            }
+            out.push(`${prop}: ${val}`);
+        }
+        return out.join('; ');
+    }
+    function walk(node, strict) {
+        for (const child of [...node.childNodes]) {
+            if (child.nodeType === 8) { child.remove(); continue; }          // 주석
+            if (child.nodeType !== 1) continue;
+            const tag = child.tagName;
+            if (DROP.has(tag.toUpperCase())) { child.remove(); continue; }
+            if (!KEEP.has(tag)) { walk(child, strict); child.replaceWith(...child.childNodes); continue; }
+            for (const attr of [...child.attributes]) {
+                const n = attr.name.toLowerCase(), v = attr.value;
+                let keep = false;
+                if (n === 'href' && tag === 'A') keep = okUrl(v, false);
+                else if (n === 'src' && tag === 'IMG') keep = okUrl(v, true);
+                else if (['alt', 'colspan', 'rowspan', 'title'].includes(n)) keep = true;
+                else if (n === 'style') { const s = cleanStyle(v, strict); if (s) child.setAttribute('style', s); else child.removeAttribute('style'); continue; }
+                else if (n === 'class') { const cl = v.split(/\s+/).filter((c) => CLASSES.has(c)); if (cl.length) child.setAttribute('class', cl.join(' ')); else child.removeAttribute('class'); continue; }
+                else if (n === 'contenteditable') keep = child.classList.contains('page-break');
+                else if (n === 'width' || n === 'height') keep = !strict && tag === 'IMG';
+                else if (!strict && /^data-(caret-style|stamp)/.test(n)) keep = true;
+                if (!keep) child.removeAttribute(attr.name);
+            }
+            if (tag === 'A') { child.setAttribute('rel', 'noopener noreferrer'); child.setAttribute('target', '_blank'); }
+            if (tag === 'IMG') { if (!child.getAttribute('src')) { child.remove(); continue; } child.setAttribute('referrerpolicy', 'no-referrer'); }
+            if (strict && (tag === 'COLGROUP' || tag === 'COL')) { child.remove(); continue; }
+            if (tag === 'BUTTON' && !child.classList.contains('page-break-del')) { child.replaceWith(...child.childNodes); continue; }
+            walk(child, strict);
+        }
+    }
+    function html(raw, { strict = true } = {}) {
+        const doc = new DOMParser().parseFromString(String(raw || ''), 'text/html');
+        walk(doc.body, strict);
+        return doc.body.innerHTML;
+    }
+    return { html };
+})();
+
+/* ======================= 2. A4 쪽 배치 ======================= */
+const PAGE = { count: 1, regions: [], m: null, raf: 0 };
+const A4_RATIO = 297 / 210, BASE_W = 794;
+
+function getPageMetrics() {
+    const paper = $id('paper');
+    const W = (paper && paper.clientWidth) || BASE_W, K = W / BASE_W;
+    const pad = Math.round(96 * K), pageH = Math.round(W * A4_RATIO);
+    return { W, K, padx: pad, pady: pad, pageH, C: pageH - 2 * pad, gap: Math.round(Math.max(22, 32 * K)) };
+}
+function schedulePageLayout() { if (!PAGE.raf) PAGE.raf = requestAnimationFrame(layoutPagesNow); }
+
+function hoistNestedBreaks(editor) {
+    editor.querySelectorAll('.page-break').forEach((pb) => {
+        if (pb.parentElement === editor) return;
+        let top = pb; while (top.parentElement && top.parentElement !== editor) top = top.parentElement;
+        if (top.parentElement === editor) top.after(pb);
+    });
+}
+
+function layoutPagesNow() {
+    PAGE.raf = 0;
+    const editor = $id('editor'), paper = $id('paper');
+    if (!editor || !paper || editor.offsetParent === null) return;
+    const m = getPageMetrics(); PAGE.m = m;
+    paper.style.setProperty('--padx', m.padx + 'px');
+    paper.style.setProperty('--pady', m.pady + 'px');
+    paper.style.setProperty('--gap', m.gap + 'px');
+    hoistNestedBreaks(editor);
+    editor.style.minHeight = '0px';
+    let pageStart = 0, pageNo = 1; const regions = [];
+    for (const br of editor.querySelectorAll(':scope > .page-break')) {
+        br.style.setProperty('--pb-h', '0px');
+        const y = br.offsetTop, used = Math.max(0, y - pageStart);
+        const pages = Math.max(1, Math.ceil((used - 1) / m.C));
+        const spacer = Math.round(pages * m.C - used + 2 * m.pady + m.gap);
+        br.style.setProperty('--pb-h', spacer + 'px');
+        regions.push({ start: pageStart, pages, firstPage: pageNo });
+        pageNo += pages;
+        br.dataset.label = pageNo + '쪽';
+        pageStart = y + spacer;
+    }
+    const usedLast = Math.max(0, editor.scrollHeight - pageStart);
+    const lastPages = Math.max(1, Math.ceil((usedLast - 1) / m.C));
+    regions.push({ start: pageStart, pages: lastPages, firstPage: pageNo });
+    editor.style.minHeight = Math.round(pageStart + lastPages * m.C) + 'px';
+    PAGE.regions = regions; PAGE.count = pageNo + lastPages - 1;
+    // 쪽이 넘칠 때 보이는 자동 쪽 경계선
+    const guides = $id('page-guides');
+    if (guides) {
+        const top = editor.offsetTop; let h = '';
+        regions.forEach((r) => { for (let k = 1; k < r.pages; k++) {
+            h += `<div class="pg-line" style="top:${Math.round(top + r.start + k * m.C)}px"><span>${r.firstPage + k - 1}쪽 끝 · ${r.firstPage + k}쪽 시작 (자동)</span></div>`; } });
+        guides.innerHTML = h;
+    }
+    const sp = $id('stat-pages'); if (sp) sp.textContent = PAGE.count;
+    updateCurrentPage();
+    if (typeof positionObjectOverlay === 'function') positionObjectOverlay();
+}
+
+function currentPageNo() {
+    const editor = $id('editor'), sel = window.getSelection();
+    if (!PAGE.m || !sel.rangeCount || !editor.contains(sel.anchorNode)) return null;
+    let rect = sel.getRangeAt(0).getBoundingClientRect();
+    if (!rect || (!rect.height && !rect.top)) { const el = sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement; rect = el.getBoundingClientRect(); }
+    const y = rect.top - editor.getBoundingClientRect().top + 2;
+    let found = PAGE.regions[0];
+    for (const r of PAGE.regions) if (y >= r.start) found = r;
+    return found.firstPage + Math.max(0, Math.min(found.pages - 1, Math.floor((y - found.start) / PAGE.m.C)));
+}
+function updateCurrentPage() { const el = $id('stat-cur-page'); if (!el) return; const n = currentPageNo(); el.textContent = n ? n : '-'; }
+
+function initPageLayout() {
+    const editor = $id('editor'), paper = $id('paper');
+    new MutationObserver(schedulePageLayout).observe(editor, { childList: true, subtree: true, characterData: true });
+    editor.addEventListener('load', schedulePageLayout, true);
+    editor.addEventListener('input', schedulePageLayout);
+    if ('ResizeObserver' in window) new ResizeObserver(schedulePageLayout).observe(paper);
+    window.addEventListener('resize', schedulePageLayout);
+    document.fonts?.ready.then(schedulePageLayout);
+    document.fonts?.addEventListener?.('loadingdone', schedulePageLayout);
+    let t = 0; document.addEventListener('selectionchange', () => { clearTimeout(t); t = setTimeout(updateCurrentPage, 120); });
+    const open = window.openEditorView;
+    window.openEditorView = function () { open(); schedulePageLayout(); };
+    const rep = window.handleEditorContentReplaced;
+    window.handleEditorContentReplaced = function () { rep(); schedulePageLayout(); };
+    schedulePageLayout();
+}
+
+/* ---------- 새 페이지 (쪽 나누기) : 표·목록 안에서도 안전하게 ---------- */
+function addNewPage(toEnd) {
+    const editor = $id('editor');
+    openEditorView();
+    const blank = () => { const p = document.createElement('p'); p.innerHTML = '<br>'; return p; };
+    let pb;
+    if (toEnd) {
+        while (editor.lastChild && ((editor.lastChild.nodeType === Node.TEXT_NODE && !editor.lastChild.data.replaceAll(ZERO_WIDTH_SPACE, '').trim())
+            || (editor.lastChild.nodeName === 'BR' && editor.childNodes.length > 1)
+            || (editor.lastChild.nodeName === 'P' && !editor.lastChild.textContent.replaceAll(ZERO_WIDTH_SPACE, '').trim() && !editor.lastChild.querySelector('img,table') && editor.childNodes.length > 1))) editor.lastChild.remove();
+        editor.insertAdjacentHTML('beforeend', pageBreakHtml());
+        pb = editor.querySelector('.page-break[data-new-page]');
+    } else {
+        const sel = restoreEditorSelection();
+        let top = sel.anchorNode && editor.contains(sel.anchorNode) ? (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement) : null;
+        while (top && top.parentElement && top.parentElement !== editor) top = top.parentElement;
+        if (top && top.parentElement === editor && !/^(P|DIV|H[1-6])$/.test(top.tagName)) {   // 표·목록·인용문: 그 뒤에 넣기
+            top.insertAdjacentHTML('afterend', pageBreakHtml());
+        } else {
+            document.execCommand('insertHTML', false, pageBreakHtml());
+        }
+        pb = editor.querySelector('.page-break[data-new-page]');
+    }
+    if (!pb) return;
+    pb.removeAttribute('data-new-page');
+    hoistNestedBreaks(editor);
+    let next = pb.nextElementSibling;
+    if (!next || next.classList.contains('page-break') || next.tagName === 'TABLE') { next = blank(); pb.after(next); }
+    if (!pb.previousElementSibling) pb.before(blank());
+    editor.focus({ preventScroll: true });
+    const range = document.createRange(); range.setStart(next, 0); range.collapse(true);
+    const sel2 = window.getSelection(); sel2.removeAllRanges(); sel2.addRange(range);
+    layoutPagesNow();
+    pb.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    commitEditorChange();
+    showToast(`📄 ${PAGE.count}쪽까지 만들었어요. 바로 이어서 써 보세요!`);
+}
+
+/* ======================= 3. 맞춤법 · 띄어쓰기 (화면 연결) ======================= */
+const spell = { mode: 'all', issues: [], ignored: new Set(), undoHtml: null, live: [], timer: 0 };
+const SEG_BLOCK = /^(P|DIV|LI|UL|OL|TABLE|TBODY|THEAD|TFOOT|TR|TD|TH|H[1-6]|BLOCKQUOTE|PRE|HR|CAPTION)$/;
+
+function collectSegments(root) {
+    const segs = []; let cur = null;
+    const flush = () => { if (cur && cur.text.trim()) segs.push(cur); cur = null; };
+    (function walk(n) {
+        for (const c of n.childNodes) {
+            if (c.nodeType === 3) { if (!cur) cur = { text: '', parts: [] }; cur.parts.push({ node: c, start: cur.text.length }); cur.text += c.data; }
+            else if (c.nodeType === 1) {
+                if (c.matches('.page-break,script,style,button,.stamp-badge,[contenteditable="false"]')) { flush(); continue; }
+                if (c.tagName === 'BR') { flush(); continue; }
+                const blk = SEG_BLOCK.test(c.tagName);
+                if (blk) flush();
+                walk(c);
+                if (blk) flush();
+            }
+        }
+    })(root);
+    flush();
+    return segs;
+}
+function locate(seg, off, isEnd) {
+    for (const p of seg.parts) { const s = p.start, e = s + p.node.data.length; if (isEnd ? (off > s && off <= e) : (off >= s && off < e)) return [p.node, off - s]; }
+    const last = seg.parts[seg.parts.length - 1]; return last ? [last.node, last.node.data.length] : null;
+}
+function rangeFor(it) {
+    if (!it.seg.parts.every((p) => p.node.isConnected)) return null;
+    const a = locate(it.seg, it.start, false), b = locate(it.seg, it.end, true);
+    if (!a || !b) return null;
+    const r = document.createRange(); r.setStart(a[0], a[1]); r.setEnd(b[0], b[1]);
+    return r.toString() === it.original ? r : null;
+}
+function scanDocument(mode) {
+    const issues = [], strict = ADV.on && ADV.strict;
+    for (const seg of collectSegments($id('editor'))) {
+        for (const it of SpellCore.scan(seg.text, { mode, strict, ignored: spell.ignored })) issues.push({ ...it, seg });
+    }
+    return issues;
+}
+const showSpaces = (str) => escapeHtml(str).replace(/[ \u00a0]/g, '˽');
+const SPELL_TITLES = { spell: '✏️ 맞춤법 검사', space: '␣ 띄어쓰기 검사', all: '🔎 맞춤법 · 띄어쓰기 검사' };
+
+function renderSpellIssues() {
+    spell.issues = scanDocument(spell.mode);
+    $id('spell-title').textContent = SPELL_TITLES[spell.mode];
+    document.querySelectorAll('#modal-spell .spell-mode-btn').forEach((btn) => {
+        const on = btn.dataset.spellMode === spell.mode;
+        btn.classList.toggle('bg-emerald-600', on); btn.classList.toggle('text-white', on);
+        btn.classList.toggle('bg-slate-100', !on); btn.classList.toggle('dark:bg-slate-700', !on);
+    });
+    const list = $id('spell-list'), summary = $id('spell-summary');
+    const fixable = spell.issues.filter((i) => i.replacement != null).length;
+    const btn = $id('spell-fix-all'); btn.disabled = !fixable; btn.classList.toggle('opacity-40', !fixable);
+    $id('spell-undo').classList.toggle('hidden', !spell.undoHtml);
+    $id('spell-mode-note').textContent = ADV.on && ADV.strict ? '꼼꼼 검사 켜짐 (고급 모드)' : '꼼꼼 검사는 고급 모드에서 켤 수 있어요';
+    if (!spell.issues.length) {
+        summary.textContent = '';
+        list.innerHTML = '<div class="p-6 text-center text-sm text-slate-500">🎉 고칠 곳을 찾지 못했어요!<br><span class="text-xs">(그래도 한 번 더 소리 내어 읽어 보면 좋아요)</span></div>';
+        return;
+    }
+    summary.textContent = `확인할 곳 ${spell.issues.length}개 (바로 고칠 수 있는 것 ${fixable}개). ˽ 는 띄어쓰기 한 칸`;
+    list.innerHTML = spell.issues.map((it, i) => {
+        const t = it.seg.text, before = t.slice(Math.max(0, it.start - 10), it.start), after = t.slice(it.end, it.end + 10);
+        const badge = it.replacement == null ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-700">직접 확인</span>'
+            : it.type === 'spell' ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300">맞춤법</span>'
+            : '<span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-100 text-sky-700 dark:bg-sky-900/50 dark:text-sky-300">띄어쓰기</span>';
+        const to = it.replacement == null ? '' : `<span>→</span><span class="spell-new">${showSpaces(it.replacement)}</span>`;
+        const fixBtn = it.replacement == null ? '' : `<button onclick="fixSpellIssue(${i})" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs">고치기</button>`;
+        return `<div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+            <div class="flex items-center gap-2 text-sm flex-wrap">${badge}
+                <span class="text-slate-400">…${escapeHtml(before)}</span><span class="spell-old">${showSpaces(it.original)}</span><span class="text-slate-400">${escapeHtml(after)}…</span>${to}</div>
+            <p class="text-xs text-slate-500 mt-1">💡 ${escapeHtml(it.why)}</p>
+            <div class="flex gap-2 mt-2">${fixBtn}
+                <button onclick="showSpellIssue(${i})" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs">문서에서 보기</button>
+                <button onclick="ignoreSpellIssue(${i})" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs">그대로 두기</button></div></div>`;
+    }).join('');
+}
+function openSpellCheck(mode = 'spell') {
+    openEditorView(); stopDictation();
+    spell.mode = mode; spell.undoHtml = null;
+    $id('editor').normalize();
+    renderSpellIssues();
+    const modal = $id('modal-spell');
+    if (modal.classList.contains('hidden')) toggleModal('modal-spell');
+}
+function applyRange(range, text) {
+    const sel = window.getSelection(); $id('editor').focus({ preventScroll: true });
+    sel.removeAllRanges(); sel.addRange(range);
+    return document.execCommand('insertText', false, text);
+}
+function fixSpellIssue(i) {
+    const it = spell.issues[i]; if (!it || it.replacement == null) return;
+    const r = rangeFor(it);
+    if (!r) { renderSpellIssues(); return; }
+    spell.undoHtml = $id('editor').innerHTML;
+    applyRange(r, it.replacement);
+    commitEditorChange(); $id('editor').normalize(); renderSpellIssues(); scheduleLiveSpell();
+}
+function showSpellIssue(i) {
+    const it = spell.issues[i]; const r = it && rangeFor(it); if (!r) { renderSpellIssues(); return; }
+    $id('editor').focus({ preventScroll: true });
+    const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    r.startContainer.parentElement?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    closeModal('modal-spell');
+    showToast('선택된 곳이에요. 다시 검사하려면 버튼을 눌러요.');
+}
+function ignoreSpellIssue(i) { spell.ignored.add(spell.issues[i].key); renderSpellIssues(); scheduleLiveSpell(); }
+function resetIgnoredSpell() { spell.ignored.clear(); renderSpellIssues(); scheduleLiveSpell(); showToast('그대로 두기로 한 항목을 다시 검사해요.'); }
+
+function fixAllSpellIssues() {
+    const all = scanDocument(spell.mode).filter((i) => i.replacement != null);
+    if (!all.length) { showToast('고칠 곳이 없어요.'); return; }
+    if (ADV.on && ADV.backup) Backup.save('모두 고치기 전');
+    const editor = $id('editor'); spell.undoHtml = editor.innerHTML;
+    let fixed = 0;
+    for (let pass = 0; pass < 8; pass++) {            // 고친 뒤 새로 생기는 곳까지 되풀이
+        const items = scanDocument(spell.mode).filter((i) => i.replacement != null);
+        if (!items.length) break;
+        const ranges = items.map((it) => ({ it, r: rangeFor(it) }));      // 살아 있는 Range: 뒤에서부터 고쳐도 앞쪽 위치가 안 밀려요
+        for (let k = ranges.length - 1; k >= 0; k--) if (ranges[k].r && applyRange(ranges[k].r, ranges[k].it.replacement)) fixed++;
+        editor.normalize();
+    }
+    commitEditorChange(); renderSpellIssues(); scheduleLiveSpell();
+    showToast(fixed ? `${fixed}곳을 고쳤어요! (모달의 '되돌리기'로 한 번에 되돌릴 수 있어요)` : '고칠 곳이 없어요.');
+}
+function undoSpellFix() {
+    if (spell.undoHtml == null) return;
+    $id('editor').innerHTML = spell.undoHtml; spell.undoHtml = null;
+    handleEditorContentReplaced(); commitEditorChange(); renderSpellIssues(); scheduleLiveSpell();
+    showToast('고치기 전 상태로 되돌렸어요.');
+}
+
+/* ---------- 실시간 밑줄 (CSS Custom Highlight API: 문서 내용은 건드리지 않아요) ---------- */
+const HAS_HL = typeof CSS !== 'undefined' && CSS.highlights && typeof Highlight !== 'undefined';
+let composing = false;
+function clearLiveSpell() { spell.live = []; if (HAS_HL) ['spell-error', 'spell-space', 'spell-note'].forEach((n) => CSS.highlights.delete(n)); updateSpellBadge(0); hideSpellPop(); }
+function scheduleLiveSpell() { clearTimeout(spell.timer); if (!(ADV.on && ADV.live && HAS_HL)) return; spell.timer = setTimeout(runLiveSpell, 700); }
+function runLiveSpell() {
+    if (!(ADV.on && ADV.live && HAS_HL) || composing || $id('editor').offsetParent === null) return;
+    const sel = window.getSelection();
+    const caret = sel.rangeCount && sel.isCollapsed && $id('editor').contains(sel.anchorNode) ? sel.getRangeAt(0) : null;
+    const groups = { 'spell-error': [], 'spell-space': [], 'spell-note': [] }; spell.live = [];
+    for (const it of scanDocument('all')) {
+        const r = rangeFor(it); if (!r) continue;
+        if (caret && document.activeElement === $id('editor') && r.comparePoint(caret.startContainer, caret.startOffset) === 0) continue;  // 지금 쓰는 낱말은 잠깐 쉬어요
+        spell.live.push({ it, r });
+        groups[it.replacement == null ? 'spell-note' : it.type === 'spell' ? 'spell-error' : 'spell-space'].push(r);
+    }
+    for (const [name, rs] of Object.entries(groups)) { if (rs.length) CSS.highlights.set(name, new Highlight(...rs)); else CSS.highlights.delete(name); }
+    updateSpellBadge(spell.live.length);
+}
+function updateSpellBadge(n) { const b = $id('spell-live-badge'); if (b) b.textContent = ADV.on && ADV.live && HAS_HL ? `밑줄 ${n}개` : ''; }
+
+function hideSpellPop() { $id('spell-pop')?.classList.add('hidden'); }
+function pointRange(x, y) {
+    if (document.caretRangeFromPoint) return document.caretRangeFromPoint(x, y);
+    const p = document.caretPositionFromPoint?.(x, y); if (!p) return null;
+    const r = document.createRange(); r.setStart(p.offsetNode, p.offset); return r;
+}
+function initLiveSpell() {
+    const editor = $id('editor');
+    editor.addEventListener('input', () => { hideSpellPop(); scheduleLiveSpell(); });
+    editor.addEventListener('compositionstart', () => { composing = true; });
+    editor.addEventListener('compositionend', () => { composing = false; scheduleLiveSpell(); });
+    editor.addEventListener('click', (e) => {
+        if (!(ADV.on && ADV.live) || !spell.live.length) return hideSpellPop();
+        const p = pointRange(e.clientX, e.clientY); if (!p) return hideSpellPop();
+        const hit = spell.live.find(({ r }) => { try { return r.isPointInRange(p.startContainer, p.startOffset); } catch (err) { return false; } });
+        if (!hit) return hideSpellPop();
+        const rect = hit.r.getBoundingClientRect(), pop = $id('spell-pop');
+        $id('spell-pop-why').textContent = hit.it.why;
+        $id('spell-pop-fix').textContent = hit.it.replacement == null ? '' : `${hit.it.original.replace(/[ \u00a0]/g, '˽')} → ${hit.it.replacement.replace(/[ \u00a0]/g, '˽')} 고치기`;
+        $id('spell-pop-fix').classList.toggle('hidden', hit.it.replacement == null);
+        pop.classList.remove('hidden');
+        pop.style.left = Math.max(8, Math.min(window.innerWidth - pop.offsetWidth - 8, rect.left)) + 'px';
+        pop.style.top = Math.min(window.innerHeight - pop.offsetHeight - 8, rect.bottom + 6) + 'px';
+        pop._hit = hit;
+    });
+    $id('spell-pop-fix').addEventListener('mousedown', (e) => e.preventDefault());
+    $id('spell-pop-fix').addEventListener('click', () => {
+        const hit = $id('spell-pop')._hit; hideSpellPop(); if (!hit) return;
+        const r = rangeFor(hit.it); if (!r || hit.it.replacement == null) return;
+        applyRange(r, hit.it.replacement); commitEditorChange(); scheduleLiveSpell();
+    });
+    $id('spell-pop-ignore').addEventListener('click', () => { const hit = $id('spell-pop')._hit; hideSpellPop(); if (hit) { spell.ignored.add(hit.it.key); runLiveSpell(); } });
+    document.addEventListener('scroll', hideSpellPop, true);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideSpellPop(); });
+}
+
+/* ======================= 4. 자동 백업 ======================= */
+const Backup = {
+    dbp: null, lastHash: '', lastAt: 0,
+    open() {
+        if (!this.dbp) this.dbp = new Promise((res) => {
+            try {
+                const r = indexedDB.open('font_app_backup', 1);
+                r.onupgradeneeded = () => { r.result.createObjectStore('snaps', { keyPath: 'id' }).createIndex('docId', 'docId'); };
+                r.onsuccess = () => res(r.result); r.onerror = () => res(null);
+            } catch (e) { res(null); }
+        });
+        return this.dbp;
+    },
+    cleanHtml() {
+        const c = $id('editor').cloneNode(true);
+        c.querySelectorAll('mark.find-hit').forEach((m) => m.replaceWith(...m.childNodes));
+        return c.innerHTML;
+    },
+    hash(s) { let h = 5381; for (let i = 0; i < s.length; i += 7) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return s.length + ':' + h; },
+    async tx(mode, fn) {
+        const db = await this.open(); if (!db) return null;
+        return new Promise((res) => { const t = db.transaction('snaps', mode); const out = fn(t.objectStore('snaps')); t.oncomplete = () => res(out && 'result' in out ? out.result : true); t.onerror = t.onabort = () => res(null); });
+    },
+    async save(reason, force = true) {
+        if (!currentDocId) return false;
+        const html = this.cleanHtml(), h = this.hash(html);
+        if (!force && h === this.lastHash) return false;
+        const text = ($id('editor').innerText || '').replaceAll(ZERO_WIDTH_SPACE, '').trim();
+        if (!text && !/<(img|table)/.test(html)) return false;
+        const ts = Date.now();
+        const snap = { id: `${currentDocId}|${ts}`, docId: currentDocId, ts, reason, title: $id('doc-title').value, content: html, chars: text.length, preview: text.replace(/\s+/g, ' ').slice(0, 80) };
+        const ok = await this.tx('readwrite', (s) => s.put(snap));
+        if (ok) { this.lastHash = h; this.lastAt = ts; this.prune(currentDocId); }
+        return !!ok;
+    },
+    async list(docId) { const all = await this.tx('readonly', (s) => s.getAll()); return (all || []).filter((x) => x.docId === docId).sort((a, b) => b.ts - a.ts); },
+    async prune(docId, keep = 30) { const l = await this.list(docId); for (const s of l.slice(keep)) await this.tx('readwrite', (st) => st.delete(s.id)); },
+    async remove(id) { return this.tx('readwrite', (s) => s.delete(id)); },
+    tick() { if (ADV.on && ADV.backup && $id('editor').offsetParent !== null && Date.now() - this.lastAt > 55000) this.save('자동 백업', false); },
+};
+async function openBackupModal() {
+    openEditorView();
+    const modal = $id('modal-backup'); if (modal.classList.contains('hidden')) toggleModal('modal-backup');
+    await renderBackupList();
+}
+async function renderBackupList() {
+    const box = $id('backup-list'); box.innerHTML = '<p class="text-sm text-slate-400 p-4">불러오는 중…</p>';
+    const items = currentDocId ? await Backup.list(currentDocId) : [];
+    if (!items.length) { box.innerHTML = '<p class="text-sm text-slate-500 p-4 text-center">아직 백업이 없어요.<br><span class="text-xs">고급 모드를 켜면 1분마다 자동으로 기록해요.</span></p>'; return; }
+    box.innerHTML = items.map((s) => `<div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+        <div class="flex items-center justify-between gap-2 text-xs"><b>${new Date(s.ts).toLocaleString('ko-KR')}</b><span class="text-slate-400">${escapeHtml(s.reason || '')} · ${s.chars.toLocaleString()}자</span></div>
+        <p class="text-xs text-slate-500 mt-1 truncate">${escapeHtml(s.preview || '(글자 없음)')}</p>
+        <div class="flex gap-2 mt-2"><button onclick="restoreBackup('${s.id}')" class="px-3 py-1 rounded-lg bg-blue-600 text-white text-xs">이 시점으로 되돌리기</button>
+        <button onclick="deleteBackup('${s.id}')" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs">삭제</button></div></div>`).join('');
+}
+async function makeBackupNow() { const ok = await Backup.save('직접 만든 백업'); showToast(ok ? '현재 상태를 백업했어요.' : '백업할 내용이 없거나 저장소를 쓸 수 없어요.'); renderBackupList(); }
+async function deleteBackup(id) { await Backup.remove(id); renderBackupList(); }
+async function restoreBackup(id) {
+    const snap = (await Backup.list(currentDocId)).find((s) => s.id === id); if (!snap) return;
+    if (!confirm('이 시점으로 되돌릴까요? (지금 상태는 먼저 백업해 둬요)')) return;
+    await Backup.save('되돌리기 전');
+    $id('editor').innerHTML = SANITIZE.html(snap.content, { strict: false });
+    handleEditorContentReplaced(); updateWordCount(); commitEditorChange(); closeModal('modal-backup'); scheduleLiveSpell();
+    showToast('백업 시점으로 되돌렸어요.');
+}
+
+/* ======================= 5. 문서 점검 ======================= */
+function diagnoseDocument() {
+    const editor = $id('editor'), out = [];
+    const ok = (t) => out.push({ ok: true, t });
+    const warn = (t, action) => out.push({ ok: false, t, action });
+    const imgs = [...editor.querySelectorAll('img')];
+    const broken = imgs.filter((i) => i.complete && i.naturalWidth === 0);
+    broken.length ? warn(`깨진 사진이 ${broken.length}개 있어요.`, ['사진 위치 보기', 'focusBrokenImage()']) : ok(imgs.length ? `사진 ${imgs.length}개가 모두 잘 보여요.` : '사진이 없어요.');
+    const remote = imgs.filter((i) => /^(https?:|blob:)/i.test(i.getAttribute('src') || ''));
+    remote.length ? warn(`인터넷 주소로 넣은 사진이 ${remote.length}개 있어요. 인터넷이 끊기면 안 보일 수 있어요.`, ['문서 안에 저장하기', 'saveRemoteImages()']) : ok('모든 사진이 문서 안에 들어 있어요.');
+    // 빈 쪽
+    let empty = 0, hasContent = false; const kids = [...editor.children];
+    const endPage = () => { if (!hasContent) empty++; hasContent = false; };
+    kids.forEach((k) => { if (k.classList.contains('page-break')) endPage(); else if (k.textContent.replaceAll(ZERO_WIDTH_SPACE, '').trim() || k.querySelector('img,table,hr') || /^(TABLE|HR)$/.test(k.tagName)) hasContent = true; });
+    endPage();
+    empty ? warn(`내용이 없는 빈 쪽이 ${empty}개 있어요.`) : ok(`${PAGE.count}쪽 모두 내용이 있어요.`);
+    const title = $id('doc-title').value.trim();
+    (!title || title === '제목 없는 문서' || title === '새 문서') ? warn('문서 제목이 기본값이에요. 파일 이름이 되니 바꿔 두면 좋아요.', ['제목 쓰기', "$id('doc-title').focus(); closeModal('modal-diagnose')"]) : ok('문서 제목이 있어요.');
+    const size = editor.innerHTML.length;
+    size > 6e6 ? warn(`문서가 너무 커요 (약 ${(size / 1e6).toFixed(1)}MB). 큰 사진을 줄이면 저장이 안정돼요.`) : ok('문서 크기가 알맞아요.');
+    const nIssues = scanDocument('all').length;
+    nIssues ? warn(`맞춤법·띄어쓰기 확인할 곳이 ${nIssues}개 있어요.`, ['검사하기', "closeModal('modal-diagnose'); openSpellCheck('all')"]) : ok('맞춤법·띄어쓰기에서 찾은 곳이 없어요.');
+    return out;
+}
+function openDiagnose() {
+    openEditorView(); layoutPagesNow();
+    $id('diagnose-list').innerHTML = diagnoseDocument().map((d) => `<div class="p-3 rounded-xl border ${d.ok ? 'border-emerald-200 dark:border-emerald-800' : 'border-amber-300 dark:border-amber-700'} flex items-center justify-between gap-3 text-sm">
+        <span>${d.ok ? '✅' : '⚠️'} ${escapeHtml(d.t)}</span>${d.action ? `<button onclick="${d.action[1].replace(/"/g, '&quot;')}" class="shrink-0 px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 text-xs">${d.action[0]}</button>` : ''}</div>`).join('');
+    const modal = $id('modal-diagnose'); if (modal.classList.contains('hidden')) toggleModal('modal-diagnose');
+}
+function focusBrokenImage() { const b = [...$id('editor').querySelectorAll('img')].find((i) => i.complete && i.naturalWidth === 0); closeModal('modal-diagnose'); b?.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+async function saveRemoteImages() { showToast('사진을 문서 안에 저장하는 중…'); const n = await embedRemoteImages($id('editor')); showToast(n ? `${n}개를 저장했어요.` : '저장하지 못했어요. (그 사이트가 막았을 수 있어요)'); openDiagnose(); }
+
+/* ======================= 6. 고급 모드 켜고 끄기 ======================= */
+function applyAdv() {
+    document.body.classList.toggle('adv-on', ADV.on);
+    const sw = $id('adv-switch'); if (sw) sw.setAttribute('aria-checked', String(ADV.on));
+    const st = $id('adv-state'); if (st) st.textContent = ADV.on ? 'ON' : 'OFF';
+    document.querySelectorAll('[data-adv]').forEach((cb) => { cb.checked = !!ADV[cb.dataset.adv]; });
+    const ed = $id('editor'); if (ed) ed.spellcheck = !!(ADV.on && ADV.browserSpell);
+    if (ADV.on && ADV.live) scheduleLiveSpell(); else clearLiveSpell();
+    updateSpellBadge(spell.live.length);
+}
+function toggleAdvMode() {
+    ADV.on = !ADV.on; saveAdv(); applyAdv();
+    showToast(ADV.on ? '🛠️ 고급 모드 ON: 실시간 맞춤법 · 꼼꼼 검사 · 자동 백업이 켜졌어요.' : '고급 모드 OFF: 기본 기능만 사용해요.');
+    if (ADV.on) Backup.save('고급 모드 시작', false);
+}
+
+/* ======================= 7. 시작할 때 연결 ======================= */
+document.addEventListener('DOMContentLoaded', () => {
+    loadAdv();
+    try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (e) { /* 무시 */ }
+    initPageLayout(); initLiveSpell();
+    document.querySelectorAll('[data-adv]').forEach((cb) => cb.addEventListener('change', () => { ADV[cb.dataset.adv] = cb.checked; saveAdv(); applyAdv(); }));
+    applyAdv();
+    setInterval(() => Backup.tick(), 15000);
+    window.addEventListener('pagehide', () => { if (ADV.on && ADV.backup) Backup.save('자동 백업', false); });
+
+    // 안전한 붙여넣기: 웹/워드에서 복사한 서식(고정 너비·위치 등)이 쪽 모양을 망가뜨리지 않게 걸러요.
+    $id('editor').addEventListener('paste', (e) => {
+        const cd = e.clipboardData; const raw = cd?.getData('text/html') || '';
+        if (!raw) return;                                           // 글자만 복사 → 브라우저 기본
+        const hasFiles = [...(cd.items || [])].some((it) => it.kind === 'file' && it.type.startsWith('image/'));
+        if (hasFiles && !/<(p|div|table|li|h\d)[\s>]/i.test(raw)) return;   // 사진만 복사 → 기존 처리
+        e.preventDefault(); e.stopImmediatePropagation();
+        const clean = SANITIZE.html(raw, { strict: true });
+        const probe = document.createElement('div'); probe.innerHTML = clean;
+        if (!probe.textContent.trim() && !probe.querySelector('img,table,hr')) { const t = cd.getData('text/plain'); if (t) document.execCommand('insertText', false, t); return; }
+        document.execCommand('insertHTML', false, clean);
+        commitEditorChange(); setTimeout(() => embedRemoteImages($id('editor')), 50);
+    }, true);
+
+    // Esc: 열려 있는 창 닫기
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const open = [...document.querySelectorAll('[id^="modal-"]')].filter((m) => !m.classList.contains('hidden') && m.id !== 'modal-find');
+        if (open.length) closeModal(open[open.length - 1].id);
+    });
+});
+
+/* ---------- 불러오기(파일) : 걸러서 넣기 ---------- */
+function handleFileImport(e) {
+    const input = e.target, file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (evt) => {
+        const content = String(evt.target.result || '');
+        currentDocId = 'doc_' + Date.now();
+        $id('doc-title').value = file.name.replace(/\.[^/.]+$/, '');
+        const isHtml = /html?$/i.test(file.name) || file.type.includes('html') || /^\s*<(!doctype|html|body|p|div|h\d|table|ul|ol)/i.test(content);
+        $id('editor').innerHTML = isHtml ? (SANITIZE.html(content, { strict: false }) || '<p><br></p>')
+            : content.split(/\r?\n/).map((l) => `<p>${l ? escapeHtml(l) : '<br>'}</p>`).join('');
+        handleEditorContentReplaced(); openEditorView(); updateWordCount();
+        showToast(`'${file.name}' 파일을 불러왔습니다.`);
+        input.value = '';                                           // 같은 파일을 다시 골라도 동작하게
+    };
+    reader.readAsText(file);
+}
+
+    </script>
 </body></html>
