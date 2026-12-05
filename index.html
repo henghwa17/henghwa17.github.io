@@ -279,147 +279,81 @@
         .adv-btn { font-size: 12px; font-weight: 600; padding: 8px 6px; border-radius: 10px; background: #f5f3ff; color: #6d28d9; }
         .dark .adv-btn { background: rgba(88,28,135,.35); color: #d8b4fe; }
         @media (max-width: 640px) { #adv-pill .adv-label { display: none; } #adv-pill { padding: 6px 8px; } }
-        @media (max-width: 640px) { header button[onclick="openExportModal()"] span { display: none; } header button[onclick="goToHome()"] { white-space: nowrap; } }
+        @media (max-width: 640px) { header button[onclick="openExportModal()"] span { display: none; } header button[onclick="openExportModal()"] { padding-left: .65rem; padding-right: .65rem; } header button[onclick="goToHome()"] { white-space: nowrap; } }
         #adv-pill { white-space: nowrap; flex: none; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 999px; border: 1px solid #ddd6fe; color: #6d28d9; background: #f5f3ff; }
         body.adv-on #adv-pill { background: #7c3aed; color: #fff; border-color: #7c3aed; }
         .adv-note { font-size: 11px; line-height: 1.4; color: #94a3b8; }
+        .spell-badge { font-size: 10px; font-weight: 700; color: #fff; background: #ef4444; border-radius: 999px; padding: 0 6px; margin-left: 2px; }
+        .spell-badge:empty { display: none; }
+        #focus-exit { display: none; position: fixed; z-index: 45; top: 12px; right: 12px; font-size: 12px; font-weight: 600; padding: 8px 14px; border-radius: 999px;
+            background: #0f172a; color: #fff; opacity: .55; transition: opacity .15s; }
+        #focus-exit:hover { opacity: 1; }
+        body.focus-mode #focus-exit { display: block; }
+        body.focus-mode header, body.focus-mode aside { display: none !important; }
+        body.focus-mode main { display: block !important; max-width: none; padding-top: 28px; }
+
+        /* ---- 화면 모드 (PC / 패드 / 모바일) ---- */
+        .device-pill { display: flex; align-items: center; gap: 5px; white-space: nowrap; flex: none; font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 999px;
+            border: 1px solid #cbd5e1; color: #334155; background: #fff; }
+        .dark .device-pill { background: #1e293b; color: #e2e8f0; border-color: #475569; }
+        #device-seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+        #device-seg button { font-size: 11px; font-weight: 600; padding: 8px 2px; border-radius: 10px; background: #f1f5f9; color: #475569; white-space: nowrap; }
+        .dark #device-seg button { background: #0f172a; color: #cbd5e1; }
+        #device-seg button.active, #device-menu button.active { background: #2563eb; color: #fff; }
+        #device-menu { position: fixed; z-index: 70; min-width: 170px; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 8px; box-shadow: 0 12px 30px rgba(15,23,42,.25); }
+        .dark #device-menu { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+        #device-menu.hidden { display: none; }
+        #device-menu .dm-title { font-size: 11px; color: #94a3b8; padding: 2px 8px 6px; }
+        #device-menu button { display: block; width: 100%; text-align: left; font-size: 13px; font-weight: 600; padding: 9px 10px; border-radius: 9px; }
+        #device-menu button:not(.active):hover { background: #f1f5f9; }
+        .dark #device-menu button:not(.active):hover { background: #334155; }
+        #device-menu small { font-weight: 400; opacity: .8; }
+        #drawer-head, #drawer-backdrop, #drawer-fab, #mbar { display: none; }
+
+        /* PC: 왼쪽 도구 + 가운데 종이 (창이 좁아도 PC 모양 유지) */
+        body.dev-pc main { display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+        body.dev-pc main > aside { grid-column: span 3 / span 3; }
+        body.dev-pc main > section { grid-column: span 9 / span 9; }
+
+        /* 패드 · 모바일: 글이 먼저, 도구는 서랍 */
+        body.dev-tablet main, body.dev-mobile main { display: block !important; }
+        body.dev-tablet main > aside, body.dev-mobile main > aside { position: fixed; z-index: 56; top: 0; left: 0; bottom: 0; width: min(350px, 88vw); margin: 0;
+            padding: 12px 12px 90px; overflow-y: auto; -webkit-overflow-scrolling: touch; background: var(--stage-bg); transform: translateX(-105%); transition: transform .22s ease;
+            box-shadow: 8px 0 30px rgba(15,23,42,.25); visibility: hidden; }
+        body.drawer-open main > aside { transform: none !important; visibility: visible !important; }
+        body.dev-tablet #drawer-head, body.dev-mobile #drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 4px 8px; font-size: 15px; }
+        #drawer-close { width: 40px; height: 40px; border-radius: 12px; background: #fff; border: 1px solid #e2e8f0; font-size: 16px; }
+        .dark #drawer-close { background: #1e293b; border-color: #475569; }
+        body.dev-tablet.drawer-open #drawer-backdrop, body.dev-mobile.drawer-open #drawer-backdrop { display: block; position: fixed; inset: 0; z-index: 55; background: rgba(15,23,42,.45); }
+        body.dev-tablet #drawer-fab { display: block; position: fixed; z-index: 40; left: 16px; bottom: calc(16px + var(--kb, 0px)); padding: 12px 18px; border-radius: 999px;
+            background: #2563eb; color: #fff; font-weight: 700; font-size: 14px; box-shadow: 0 6px 18px rgba(37,99,235,.4); }
+        body.dev-mobile #mbar { display: flex; position: fixed; z-index: 40; left: 0; right: 0; bottom: var(--kb, 0px); gap: 2px; padding: 6px 8px; overflow-x: auto;
+            background: #fff; border-top: 1px solid #e2e8f0; box-shadow: 0 -4px 14px rgba(15,23,42,.08); }
+        .dark body.dev-mobile #mbar, body.dev-mobile.dark #mbar { background: #1e293b; border-color: #334155; }
+        #mbar button { flex: 1 0 auto; min-width: 42px; height: 42px; padding: 0 8px; border-radius: 10px; font-size: 16px; color: #334155; }
+        .dark #mbar button { color: #e2e8f0; }
+        #mbar button:active { background: #e2e8f0; }
+        .dark #mbar button:active { background: #334155; }
+        body.dev-mobile main { max-width: 560px; padding-bottom: 96px; padding-left: 10px; padding-right: 10px; }
+        body.dev-tablet main { padding-bottom: 90px; }
+        body.dev-mobile #adv-pill { display: none; }
+        body.dev-mobile .device-pill .dp-label { display: none; }
+        /* 손가락으로 누르기 편하게 */
+        body.dev-tablet button, body.dev-mobile button { min-height: 38px; }
+        body.dev-tablet [id^="modal-"] input, body.dev-mobile [id^="modal-"] input, body.dev-mobile #doc-title, body.dev-tablet select, body.dev-mobile select,
+        body.dev-mobile textarea { font-size: 16px; }
+        body.dev-tablet #editor, body.dev-mobile #editor { -webkit-user-select: text; user-select: text; }
+        body.dev-mobile #home-view h1 + p { display: none; }
+        #home-view button[onclick="openHelp()"] { white-space: nowrap; flex: none; }
+        body.dev-mobile #home-view button[onclick="openHelp()"] { padding-left: .7rem; padding-right: .7rem; }
+        body.dev-mobile #toast { bottom: calc(78px + var(--kb, 0px)) !important; }
+        body.dev-tablet #toast { bottom: calc(80px + var(--kb, 0px)) !important; }
+        body.focus-mode #mbar, body.focus-mode #drawer-fab, body.focus-mode #drawer-backdrop { display: none !important; }
         .adv-only { display: none; }
         body.adv-on .adv-only { display: flex; }
     </style>
 </head>
 <body class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
-<!-- FONT 임시 점검 게이트: 관리자 인증 성공 시 기존 앱을 그대로 표시 -->
-<style id="font-maintenance-style">
-  html, body { min-height:100%; }
-  body { background:#f1f5f9 !important; }
-  #font-app-shell { display:none; }
-  body.font-admin-unlocked #font-maintenance { display:none; }
-  body.font-admin-unlocked #font-app-shell { display:block; }
-  #font-maintenance {
-    position:fixed; inset:0; z-index:2147483000; display:flex; align-items:center;
-    justify-content:center; padding:24px; overflow:auto;
-    color:#e2e8f0; background:
-      radial-gradient(ellipse at 18% 15%, rgba(37,99,235,.22), transparent 42%),
-      radial-gradient(ellipse at 85% 85%, rgba(99,102,241,.18), transparent 40%),
-      #080f1e; font-family:Pretendard,system-ui,sans-serif;
-  }
-  #font-maintenance .maintenance-card {
-    width:min(100%,520px); padding:42px 34px; text-align:center;
-    border:1px solid rgba(148,163,184,.2); border-radius:24px;
-    background:rgba(15,23,42,.82); box-shadow:0 24px 80px rgba(0,0,0,.35);
-    backdrop-filter:blur(18px);
-  }
-  #font-maintenance .maintenance-mark {
-    width:58px;height:58px;margin:0 auto 24px;border-radius:18px;
-    display:grid;place-items:center;color:white;font-size:27px;font-weight:900;
-    background:linear-gradient(135deg,#2563eb,#6366f1);
-    box-shadow:0 12px 32px rgba(37,99,235,.3);
-  }
-  #font-maintenance .maintenance-kicker {
-    color:#93c5fd;font-size:11px;font-weight:800;letter-spacing:.22em;
-  }
-  #font-maintenance h1 { margin:13px 0 12px;font-size:clamp(27px,6vw,36px);font-weight:800;color:#f8fafc; }
-  #font-maintenance p { color:#94a3b8;line-height:1.8;font-size:14px; }
-  #font-maintenance .maintenance-line { width:42px;height:3px;margin:25px auto;background:#3b82f6;border-radius:9px; }
-  #font-maintenance .maintenance-foot { margin-top:28px;font-size:11px;color:#64748b; }
-  #font-maintenance .admin-entry { margin-top:28px; }
-  #font-maintenance .admin-entry button {
-    border:1px solid rgba(148,163,184,.2);border-radius:10px;padding:8px 13px;
-    color:#94a3b8;font-size:12px;background:rgba(30,41,59,.55);
-  }
-  #font-maintenance .admin-entry button:hover { color:#e2e8f0;border-color:#64748b; }
-  #font-admin-panel { display:none;margin-top:18px;text-align:left; }
-  #font-admin-panel.open { display:block; }
-  #font-admin-panel label { display:block;margin-bottom:8px;color:#cbd5e1;font-size:12px;font-weight:700; }
-  #font-admin-panel input {
-    display:block;width:100%;padding:12px 13px;border:1px solid #334155;border-radius:10px;
-    color:#f8fafc;background:#0b1220;outline:none;font-size:14px;
-  }
-  #font-admin-panel input:focus { border-color:#3b82f6; }
-  #font-admin-panel .admin-submit {
-    width:100%;margin-top:10px;padding:12px;border-radius:10px;background:#2563eb;
-    color:white;font-weight:700;
-  }
-  #font-admin-error { min-height:18px;margin-top:8px;color:#fca5a5;font-size:12px; }
-  @media(max-width:480px) { #font-maintenance .maintenance-card {padding:34px 22px;} }
-</style>
-<section id="font-maintenance" role="dialog" aria-modal="true" aria-labelledby="font-maintenance-title">
-  <div class="maintenance-card">
-    <div class="maintenance-mark">폰</div>
-    <div class="maintenance-kicker">FONT WORKSPACE</div>
-    <h1 id="font-maintenance-title">서비스 점검 중입니다</h1>
-    <p>더 안정적인 서비스 제공을 위해<br>FONT를 임시 점검하고 있습니다.</p>
-    <div class="maintenance-line"></div>
-    <p>점검이 완료될 때까지 잠시만 기다려 주세요.<br>이용에 불편을 드려 죄송합니다.</p>
-    <div class="maintenance-foot">FONT · SMART DOCUMENT WORKSPACE</div>
-    <div class="admin-entry">
-      <button type="button" id="font-admin-toggle">관리자 로그인</button>
-      <div id="font-admin-panel">
-        <label for="font-admin-password">관리자 비밀번호</label>
-        <input id="font-admin-password" type="password" autocomplete="current-password"
-               placeholder="비밀번호 입력" aria-label="관리자 비밀번호">
-        <button type="button" class="admin-submit" id="font-admin-submit">관리자 모드로 접속</button>
-        <div id="font-admin-error" role="status" aria-live="polite"></div>
-      </div>
-    </div>
-  </div>
-</section>
-<script>
-(() => {
-  'use strict';
-  // SHA-256 해시만 저장합니다. 정적 사이트이므로 이는 강한 보안 인증을 대체하지 않습니다.
-  const PASSWORD_SHA256 = '2764b0c82489c51711690c5bb0d8b5118a2bd63b4f447c8932dd8f27bbbe2878';
-  const toggle = document.getElementById('font-admin-toggle');
-  const panel = document.getElementById('font-admin-panel');
-  const input = document.getElementById('font-admin-password');
-  const submit = document.getElementById('font-admin-submit');
-  const error = document.getElementById('font-admin-error');
-
-  toggle.addEventListener('click', () => {
-    panel.classList.toggle('open');
-    if (panel.classList.contains('open')) input.focus();
-  });
-
-  async function login() {
-    const value = input.value;
-    if (!value) {
-      error.textContent = '비밀번호를 입력해 주세요.';
-      return;
-    }
-    if (!window.crypto || !crypto.subtle) {
-      error.textContent = '이 브라우저에서는 보안 인증을 지원하지 않습니다.';
-      return;
-    }
-    try {
-      const bytes = new TextEncoder().encode(value);
-      const digestBuffer = await crypto.subtle.digest('SHA-256', bytes);
-      const actual = Array.from(new Uint8Array(digestBuffer), b => b.toString(16).padStart(2,'0')).join('');
-      if (actual !== PASSWORD_SHA256) {
-        error.textContent = '비밀번호가 올바르지 않습니다.';
-        input.select();
-        return;
-      }
-      sessionStorage.setItem('font_admin_session', '1');
-      document.body.classList.add('font-admin-unlocked');
-      window.dispatchEvent(new Event('resize'));
-    } catch (e) {
-      error.textContent = '인증 중 오류가 발생했습니다. 새로고침 후 다시 시도해 주세요.';
-    }
-  }
-  submit.addEventListener('click', login);
-  input.addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
-  // 같은 탭에서 새로고침해도 관리자 세션 유지
-  try {
-    if (sessionStorage.getItem('font_admin_session') === '1') {
-      document.body.classList.add('font-admin-unlocked');
-      window.addEventListener('load', () => window.dispatchEvent(new Event('resize')), {once:true});
-    }
-  } catch (e) {}
-})();
-</script>
-
-<div id="font-app-shell">
-
 
     <!-- 1. DASHBOARD HOME VIEW -->
     <div id="home-view" class="flex-1 flex flex-col max-w-7xl w-full mx-auto p-4 sm:p-8 space-y-8">
@@ -439,6 +373,7 @@
             </div>
 
             <div class="flex items-center gap-2">
+            <button type="button" class="device-pill" onclick="openDeviceMenu(this)" title="화면 모드: 자동 / PC / 패드 / 모바일"><span class="dp-icon">🖥️</span><span class="dp-label">PC</span></button>
             <button onclick="openHelp()" class="px-3 py-2.5 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors border border-slate-200 dark:border-slate-700 text-sm font-semibold">❓ 도움말</button>
             <button id="home-theme-toggle" class="p-2.5 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors border border-slate-200 dark:border-slate-700">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="moon" aria-hidden="true" class="lucide lucide-moon w-5 h-5 dark:hidden"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg>
@@ -536,6 +471,7 @@
                         <span>자동 저장됨</span>
                     </div>
 
+                    <button type="button" class="device-pill" onclick="openDeviceMenu(this)" title="화면 모드: 자동 / PC / 패드 / 모바일"><span class="dp-icon">🖥️</span><span class="dp-label">PC</span></button>
                     <button id="adv-pill" type="button" onclick="toggleAdvMode()" title="고급 모드: 실시간 맞춤법 · 자동 백업 · 문서 점검">🛠️<span class="adv-label">고급 모드</span> <span id="adv-state">OFF</span></button>
                     <button id="editor-theme-toggle" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="moon" aria-hidden="true" class="lucide lucide-moon w-5 h-5 dark:hidden"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg>
@@ -559,6 +495,17 @@
             
             <!-- Left Toolbar Side-panel -->
             <aside class="no-print lg:col-span-3 space-y-4">
+                <div id="drawer-head"><b>🧰 도구</b><button id="drawer-close" type="button" onclick="closeDrawer()" aria-label="도구 닫기">✕</button></div>
+                <div id="device-card" class="no-print bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700/80 shadow-sm">
+                    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">화면 모드</h3>
+                    <div id="device-seg">
+                        <button type="button" data-dev="auto" onclick="setDevicePref('auto')">🔄 자동</button>
+                        <button type="button" data-dev="pc" onclick="setDevicePref('pc')">🖥️ PC</button>
+                        <button type="button" data-dev="tablet" onclick="setDevicePref('tablet')">📋 패드</button>
+                        <button type="button" data-dev="mobile" onclick="setDevicePref('mobile')">📱 모바일</button>
+                    </div>
+                    <p class="adv-note mt-1.5">자동은 화면 크기로 알아서 바꿔요. 이상하면 직접 골라요.</p>
+                </div>
                 <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700/80 shadow-sm space-y-3">
                     <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">단축키 quick 도구</h3>
                     
@@ -643,7 +590,7 @@
                         <button onclick="openTemplateModal()" class="p-2 rounded-lg bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-700 text-left">📄 템플릿</button>
                         <button onclick="exportDocument('pdf')" class="p-2 rounded-lg bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-700 text-left">🖨️ 인쇄</button>
                         <button onclick="toggleDictation()" id="dictation-btn" class="p-2 rounded-lg bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-700 text-left">🎤 받아쓰기</button>
-                        <button onclick="openSpellCheck('spell')" class="p-2 rounded-lg bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-700 text-left">✏️ 맞춤법 검사</button>
+                        <button onclick="openSpellCheck('spell')" class="p-2 rounded-lg bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-700 text-left">✏️ 맞춤법 검사 <b id="spell-live-badge" class="spell-badge"></b></button>
                         <button onclick="openSpellCheck('space')" class="p-2 rounded-lg bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-700 text-left">␣ 띄어쓰기 검사</button>
                         <button onclick="addNewPage(false)" class="p-2 rounded-lg bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-700 text-left" title="커서가 있는 곳에서 다음 쪽으로 나눠요 (Ctrl+Enter)">📄 새 페이지</button>
                         <button onclick="openHelp()" class="p-2 rounded-lg bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-700 text-left">❓ 도움말</button>
@@ -656,15 +603,18 @@
                         <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">🛠️ 고급 모드</h3>
                         <button id="adv-switch" class="adv-switch" role="switch" aria-checked="false" aria-label="고급 모드" onclick="toggleAdvMode()"><span></span></button>
                     </div>
-                    <p class="adv-note">끄면 간단하게, 켜면 안전하게 쓰는 기능이 더해져요.</p>
+                    <p class="adv-note">끄면 간단하게, 켜면 문서를 안전하게 관리하는 도구가 열려요.</p>
                     <div id="adv-options" class="mt-2">
-                        <label><input type="checkbox" data-adv="live"><span>실시간 맞춤법·띄어쓰기 밑줄 <b id="spell-live-badge" class="text-violet-600"></b><br><span class="adv-note">밑줄을 누르면 고쳐 줘요</span></span></label>
-                        <label><input type="checkbox" data-adv="strict"><span>꼼꼼 검사<br><span class="adv-note">반복 낱말 · 조사 띄어쓰기 · 낱자 · 받침 오류</span></span></label>
                         <label><input type="checkbox" data-adv="backup"><span>자동 백업<br><span class="adv-note">1분마다 기록 (문서마다 30개)</span></span></label>
-                        <label><input type="checkbox" data-adv="browserSpell"><span>영어 오타 밑줄 (브라우저 기능)</span></label>
                         <div class="grid grid-cols-2 gap-1.5 mt-3">
                             <button class="adv-btn" onclick="openBackupModal()">🕘 백업 기록</button>
                             <button class="adv-btn" onclick="openDiagnose()">🩺 문서 점검</button>
+                            <button class="adv-btn" onclick="openOutline()">🧭 개요 · 쪽 이동</button>
+                            <button class="adv-btn" onclick="openStats()">📊 통계 · 목표</button>
+                            <button class="adv-btn" onclick="cleanupDocument()">🧹 서식 정리</button>
+                            <button class="adv-btn" onclick="toggleFocusMode()">🎯 집중 모드</button>
+                            <button class="adv-btn" onclick="exportAllDocs()" title="모든 문서를 파일 하나로 내려받아요">💾 전체 백업 저장</button>
+                            <button class="adv-btn" onclick="importAllDocs()" title="백업 파일에서 문서를 가져와요">📂 백업 파일 열기</button>
                         </div>
                     </div>
                 </div>
@@ -708,6 +658,22 @@
                 </div>
             </section>
         </main>
+
+        <!-- 패드·모바일 전용: 서랍 배경, 도구 버튼, 하단 서식 바 -->
+        <div id="drawer-backdrop" class="no-print" onclick="closeDrawer()"></div>
+        <button id="drawer-fab" type="button" class="no-print" onclick="openDrawer()" aria-label="도구 열기">🧰 도구</button>
+        <nav id="mbar" class="no-print" aria-label="빠른 서식">
+            <button type="button" onmousedown="event.preventDefault()" onclick="openDrawer()" aria-label="도구">🧰</button>
+            <button type="button" onmousedown="event.preventDefault()" onclick="execCmd('undo')" aria-label="되돌리기">↶</button>
+            <button type="button" onmousedown="event.preventDefault()" onclick="execCmd('redo')" aria-label="다시하기">↷</button>
+            <button type="button" onmousedown="event.preventDefault()" onclick="execCmd('bold')" aria-label="굵게"><b>B</b></button>
+            <button type="button" onmousedown="event.preventDefault()" onclick="execCmd('italic')" aria-label="기울임"><i>I</i></button>
+            <button type="button" onmousedown="event.preventDefault()" onclick="execCmd('underline')" aria-label="밑줄"><u>U</u></button>
+            <button type="button" onmousedown="event.preventDefault()" onclick="execCmd('insertUnorderedList')" aria-label="목록">•≡</button>
+            <button type="button" onmousedown="event.preventDefault()" onclick="openSpellCheck('all')" aria-label="맞춤법">✏️</button>
+            <button type="button" onmousedown="event.preventDefault()" onclick="addNewPage(false)" aria-label="새 쪽">📄</button>
+            <button type="button" onclick="document.activeElement && document.activeElement.blur()" aria-label="키보드 내리기">⌨️↓</button>
+        </nav>
     </div>
 
     <!-- MODAL 1: Ctrl+F Style -->
@@ -1114,11 +1080,11 @@
                 <button data-spell-mode="spell" class="spell-mode-btn px-3 py-1.5 rounded-full">✏️ 맞춤법</button>
                 <button data-spell-mode="space" class="spell-mode-btn px-3 py-1.5 rounded-full">␣ 띄어쓰기</button>
                 <button data-spell-mode="all" class="spell-mode-btn px-3 py-1.5 rounded-full">🔎 모두</button>
-                <span id="spell-mode-note" class="ml-auto self-center text-[11px] font-normal text-violet-600"></span>
             </div>
             <p id="spell-summary" class="text-xs text-slate-500 py-2"></p>
             <div id="spell-list" class="flex-1 overflow-y-auto space-y-2 pr-1"></div>
-            <p class="text-[11px] text-slate-400 pt-2">※ 인터넷 없이 동작하는 규칙 검사기예요(약 300개 규칙). 모든 오타를 완벽히 찾을 수는 없지만, 자주 틀리는 것은 대부분 찾아요. 문장이 어색한지는 직접 읽어 보세요. <button onclick="resetIgnoredSpell()" class="underline">그대로 두기 취소</button></p>
+            <div id="spell-settings" class="flex flex-wrap gap-x-4 gap-y-1 pt-2 text-xs"><label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" data-spellset="live"> 글 쓰면서 밑줄 표시</label><label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" data-spellset="strict"> 꼼꼼 검사 (반복 낱말·조사 띄어쓰기)</label><label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" data-spellset="browserSpell"> 영어 오타 밑줄</label></div>
+    <p class="text-[11px] text-slate-400 pt-2">※ 인터넷 없이 동작하는 규칙 검사기예요(약 300개 규칙). 모든 오타를 완벽히 찾을 수는 없지만, 자주 틀리는 것은 대부분 찾아요. 문장이 어색한지는 직접 읽어 보세요. <button onclick="resetIgnoredSpell()" class="underline">그대로 두기 취소</button></p>
             <div class="pt-3 mt-2 border-t border-slate-100 dark:border-slate-700 flex justify-end gap-2">
                 <button id="spell-undo" onclick="undoSpellFix()" class="hidden px-4 py-2 rounded-xl bg-amber-100 text-amber-800 text-sm">↶ 되돌리기</button>
                 <button id="spell-fix-all" onclick="fixAllSpellIssues()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-medium text-sm hover:bg-emerald-700">모두 고치기</button>
@@ -1155,6 +1121,54 @@
                 <button onclick="closeModal('modal-diagnose')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-sm">닫기</button>
             </div>
         </div>
+    </div>
+
+    <!-- MODAL: 개요 · 쪽 이동 -->
+    <div id="modal-outline" class="no-print fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center transition-opacity duration-200 opacity-0 hidden p-4">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-700">
+                <h3 class="font-bold text-lg">🧭 개요 · 쪽 이동</h3>
+                <button onclick="closeModal('modal-outline')" class="text-slate-400 hover:text-slate-600 text-2xl leading-none" aria-label="닫기">×</button>
+            </div>
+            <div class="flex-1 overflow-y-auto py-3 space-y-4">
+                <div><h4 class="text-xs font-semibold text-slate-400 mb-1">제목으로 이동</h4><div id="outline-heads"></div></div>
+                <div><h4 class="text-xs font-semibold text-slate-400 mb-2">쪽으로 이동</h4><div id="outline-pages" class="flex flex-wrap gap-1.5"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: 통계 · 목표 -->
+    <div id="modal-stats" class="no-print fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center transition-opacity duration-200 opacity-0 hidden p-4">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-700">
+                <h3 class="font-bold text-lg">📊 통계 · 목표</h3>
+                <button onclick="closeModal('modal-stats')" class="text-slate-400 hover:text-slate-600 text-2xl leading-none" aria-label="닫기">×</button>
+            </div>
+            <div class="flex-1 overflow-y-auto py-3 space-y-4">
+                <div id="stats-grid" class="grid grid-cols-3 gap-2"></div>
+                <div>
+                    <label class="text-xs font-semibold text-slate-400">🎯 목표 글자 수 (공백 제외)</label>
+                    <input id="goal-input" type="number" min="0" step="100" placeholder="예: 1000" onchange="setGoal(this.value)" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm">
+                    <div class="mt-2 h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"><div id="goal-bar" class="h-full bg-violet-600" style="width:0%"></div></div>
+                    <p id="goal-text" class="text-xs text-slate-500 mt-1.5"></p>
+                </div>
+            </div>
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-700 flex justify-end gap-2">
+                <button onclick="renderStats()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-sm">새로 계산</button>
+                <button onclick="closeModal('modal-stats')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-sm">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <button id="focus-exit" type="button" class="no-print" onclick="toggleFocusMode()">🎯 집중 모드 끝내기 (Esc)</button>
+
+    <!-- 화면 모드 메뉴 -->
+    <div id="device-menu" class="no-print hidden">
+        <p class="dm-title">화면 모드</p>
+        <button type="button" data-dev="auto" onclick="setDevicePref('auto')">🔄 자동 <small id="dm-auto-note"></small></button>
+        <button type="button" data-dev="pc" onclick="setDevicePref('pc')">🖥️ PC</button>
+        <button type="button" data-dev="tablet" onclick="setDevicePref('tablet')">📋 패드</button>
+        <button type="button" data-dev="mobile" onclick="setDevicePref('mobile')">📱 모바일</button>
     </div>
 
     <!-- 밑줄 눌렀을 때 뜨는 고치기 말풍선 -->
@@ -4450,9 +4464,13 @@ const SpellCore = (() => {
 const $id = (id) => document.getElementById(id);
 
 /* ---------- 설정(고급 모드) ---------- */
-const ADV = { on: false, live: true, strict: true, backup: true, browserSpell: false };
-function loadAdv() { try { Object.assign(ADV, JSON.parse(localStorage.getItem('font_adv') || '{}')); } catch (e) { /* 무시 */ } }
-function saveAdv() { try { localStorage.setItem('font_adv', JSON.stringify(ADV)); } catch (e) { /* 무시 */ } }
+const ADV = { on: false, backup: true, goal: 0 };                         // 고급 모드 설정
+const SPELLSET = { live: true, strict: true, browserSpell: false };      // 맞춤법 설정 (고급 모드와 상관없이 항상 적용)
+function loadAdv() {
+    try { Object.assign(ADV, JSON.parse(localStorage.getItem('font_adv') || '{}')); } catch (e) { /* 무시 */ }
+    try { Object.assign(SPELLSET, JSON.parse(localStorage.getItem('font_spell') || '{}')); } catch (e) { /* 무시 */ }
+}
+function saveAdv() { try { localStorage.setItem('font_adv', JSON.stringify(ADV)); localStorage.setItem('font_spell', JSON.stringify(SPELLSET)); } catch (e) { /* 무시 */ } }
 
 /* ======================= 1. 안전하게 걸러내기(붙여넣기·불러오기) ======================= */
 const SANITIZE = (() => {
@@ -4523,7 +4541,8 @@ function getPageMetrics() {
     const paper = $id('paper');
     const W = (paper && paper.clientWidth) || BASE_W, K = W / BASE_W;
     const pad = Math.round(96 * K), pageH = Math.round(W * A4_RATIO);
-    return { W, K, padx: pad, pady: pad, pageH, C: pageH - 2 * pad, gap: Math.round(Math.max(22, 32 * K)) };
+    const mobile = document.body.classList.contains('dev-mobile');      // 폰에서는 좌우 여백을 줄여 글줄을 넓게 (쪽 비율은 그대로)
+    return { W, K, padx: mobile ? Math.round(56 * K) : pad, pady: pad, pageH, C: pageH - 2 * pad, gap: Math.round(Math.max(22, 32 * K)) };
 }
 function schedulePageLayout() { if (!PAGE.raf) PAGE.raf = requestAnimationFrame(layoutPagesNow); }
 
@@ -4575,6 +4594,18 @@ function layoutPagesNow() {
     if (typeof positionObjectOverlay === 'function') positionObjectOverlay();
 }
 
+function pageAtY(y) {
+    let found = PAGE.regions[0];
+    for (const r of PAGE.regions) if (y >= r.start) found = r;
+    return found.firstPage + Math.max(0, Math.min(found.pages - 1, Math.floor((y - found.start) / PAGE.m.C)));
+}
+function gotoPage(n) {
+    const ed = $id('editor'); if (!PAGE.m) return;
+    const r = PAGE.regions.find((x) => n >= x.firstPage && n < x.firstPage + x.pages) || PAGE.regions[0];
+    const y = r.start + (n - r.firstPage) * PAGE.m.C;
+    closeModal('modal-outline');
+    window.scrollTo({ top: ed.getBoundingClientRect().top + window.scrollY + y - 90, behavior: 'smooth' });
+}
 function currentPageNo() {
     const editor = $id('editor'), sel = window.getSelection();
     if (!PAGE.m || !sel.rangeCount || !editor.contains(sel.anchorNode)) return null;
@@ -4677,7 +4708,7 @@ function rangeFor(it) {
     return r.toString() === it.original ? r : null;
 }
 function scanDocument(mode) {
-    const issues = [], strict = ADV.on && ADV.strict;
+    const issues = [], strict = SPELLSET.strict;
     for (const seg of collectSegments($id('editor'))) {
         for (const it of SpellCore.scan(seg.text, { mode, strict, ignored: spell.ignored })) issues.push({ ...it, seg });
     }
@@ -4698,7 +4729,7 @@ function renderSpellIssues() {
     const fixable = spell.issues.filter((i) => i.replacement != null).length;
     const btn = $id('spell-fix-all'); btn.disabled = !fixable; btn.classList.toggle('opacity-40', !fixable);
     $id('spell-undo').classList.toggle('hidden', !spell.undoHtml);
-    $id('spell-mode-note').textContent = ADV.on && ADV.strict ? '꼼꼼 검사 켜짐 (고급 모드)' : '꼼꼼 검사는 고급 모드에서 켤 수 있어요';
+    syncSpellSettings();
     if (!spell.issues.length) {
         summary.textContent = '';
         list.innerHTML = '<div class="p-6 text-center text-sm text-slate-500">🎉 고칠 곳을 찾지 못했어요!<br><span class="text-xs">(그래도 한 번 더 소리 내어 읽어 보면 좋아요)</span></div>';
@@ -4780,9 +4811,9 @@ function undoSpellFix() {
 const HAS_HL = typeof CSS !== 'undefined' && CSS.highlights && typeof Highlight !== 'undefined';
 let composing = false;
 function clearLiveSpell() { spell.live = []; if (HAS_HL) ['spell-error', 'spell-space', 'spell-note'].forEach((n) => CSS.highlights.delete(n)); updateSpellBadge(0); hideSpellPop(); }
-function scheduleLiveSpell() { clearTimeout(spell.timer); if (!(ADV.on && ADV.live && HAS_HL)) return; spell.timer = setTimeout(runLiveSpell, 700); }
+function scheduleLiveSpell() { clearTimeout(spell.timer); if (!(SPELLSET.live && HAS_HL)) return; spell.timer = setTimeout(runLiveSpell, 700); }
 function runLiveSpell() {
-    if (!(ADV.on && ADV.live && HAS_HL) || composing || $id('editor').offsetParent === null) return;
+    if (!(SPELLSET.live && HAS_HL) || composing || $id('editor').offsetParent === null) return;
     const sel = window.getSelection();
     const caret = sel.rangeCount && sel.isCollapsed && $id('editor').contains(sel.anchorNode) ? sel.getRangeAt(0) : null;
     const groups = { 'spell-error': [], 'spell-space': [], 'spell-note': [] }; spell.live = [];
@@ -4795,7 +4826,7 @@ function runLiveSpell() {
     for (const [name, rs] of Object.entries(groups)) { if (rs.length) CSS.highlights.set(name, new Highlight(...rs)); else CSS.highlights.delete(name); }
     updateSpellBadge(spell.live.length);
 }
-function updateSpellBadge(n) { const b = $id('spell-live-badge'); if (b) b.textContent = ADV.on && ADV.live && HAS_HL ? `밑줄 ${n}개` : ''; }
+function updateSpellBadge(n) { const b = $id('spell-live-badge'); if (b) b.textContent = SPELLSET.live && HAS_HL && n ? `${n}` : ''; }
 
 function hideSpellPop() { $id('spell-pop')?.classList.add('hidden'); }
 function pointRange(x, y) {
@@ -4809,7 +4840,7 @@ function initLiveSpell() {
     editor.addEventListener('compositionstart', () => { composing = true; });
     editor.addEventListener('compositionend', () => { composing = false; scheduleLiveSpell(); });
     editor.addEventListener('click', (e) => {
-        if (!(ADV.on && ADV.live) || !spell.live.length) return hideSpellPop();
+        if (!SPELLSET.live || !spell.live.length) return hideSpellPop();
         const p = pointRange(e.clientX, e.clientY); if (!p) return hideSpellPop();
         const hit = spell.live.find(({ r }) => { try { return r.isPointInRange(p.startContainer, p.startOffset); } catch (err) { return false; } });
         if (!hit) return hideSpellPop();
@@ -4938,13 +4969,18 @@ function applyAdv() {
     const sw = $id('adv-switch'); if (sw) sw.setAttribute('aria-checked', String(ADV.on));
     const st = $id('adv-state'); if (st) st.textContent = ADV.on ? 'ON' : 'OFF';
     document.querySelectorAll('[data-adv]').forEach((cb) => { cb.checked = !!ADV[cb.dataset.adv]; });
-    const ed = $id('editor'); if (ed) ed.spellcheck = !!(ADV.on && ADV.browserSpell);
-    if (ADV.on && ADV.live) scheduleLiveSpell(); else clearLiveSpell();
+    applySpellSettings();
+}
+function syncSpellSettings() { document.querySelectorAll('[data-spellset]').forEach((cb) => { cb.checked = !!SPELLSET[cb.dataset.spellset]; }); }
+function applySpellSettings() {
+    const ed = $id('editor'); if (ed) ed.spellcheck = !!SPELLSET.browserSpell;
+    syncSpellSettings();
+    if (SPELLSET.live) scheduleLiveSpell(); else clearLiveSpell();
     updateSpellBadge(spell.live.length);
 }
 function toggleAdvMode() {
     ADV.on = !ADV.on; saveAdv(); applyAdv();
-    showToast(ADV.on ? '🛠️ 고급 모드 ON: 실시간 맞춤법 · 꼼꼼 검사 · 자동 백업이 켜졌어요.' : '고급 모드 OFF: 기본 기능만 사용해요.');
+    showToast(ADV.on ? '🛠️ 고급 모드 ON: 백업 · 점검 · 개요 · 집중 모드 · 통계 도구가 열렸어요.' : '고급 모드 OFF: 기본 기능만 사용해요.');
     if (ADV.on) Backup.save('고급 모드 시작', false);
 }
 
@@ -4954,6 +4990,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (e) { /* 무시 */ }
     initPageLayout(); initLiveSpell();
     document.querySelectorAll('[data-adv]').forEach((cb) => cb.addEventListener('change', () => { ADV[cb.dataset.adv] = cb.checked; saveAdv(); applyAdv(); }));
+    document.querySelectorAll('[data-spellset]').forEach((cb) => cb.addEventListener('change', () => { SPELLSET[cb.dataset.spellset] = cb.checked; saveAdv(); applySpellSettings(); if (!$id('modal-spell').classList.contains('hidden')) renderSpellIssues(); }));
     applyAdv();
     setInterval(() => Backup.tick(), 15000);
     window.addEventListener('pagehide', () => { if (ADV.on && ADV.backup) Backup.save('자동 백업', false); });
@@ -4976,7 +5013,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;
         const open = [...document.querySelectorAll('[id^="modal-"]')].filter((m) => !m.classList.contains('hidden') && m.id !== 'modal-find');
-        if (open.length) closeModal(open[open.length - 1].id);
+        if (open.length) closeModal(open[open.length - 1].id); else if (document.body.classList.contains('focus-mode')) toggleFocusMode();
     });
 });
 
@@ -4999,7 +5036,230 @@ function handleFileImport(e) {
     reader.readAsText(file);
 }
 
-    </script>
 
-</div>
+/* ======================= 8. 고급 모드 도구 ======================= */
+
+/* ---------- 개요 · 쪽 이동 ---------- */
+function openOutline() {
+    openEditorView(); layoutPagesNow();
+    const ed = $id('editor'), top = ed.getBoundingClientRect().top;
+    const heads = [...ed.querySelectorAll('h1,h2,h3')].filter((h) => h.textContent.replaceAll(ZERO_WIDTH_SPACE, '').trim());
+    $id('outline-heads').innerHTML = heads.length ? heads.map((h, i) => {
+        const pg = pageAtY(h.getBoundingClientRect().top - top + 2), lv = Number(h.tagName[1]);
+        return `<button onclick="jumpToHeading(${i})" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-sm flex justify-between gap-3" style="padding-left:${12 + (lv - 1) * 16}px">
+            <span class="truncate ${lv === 1 ? 'font-bold' : ''}">${escapeHtml(h.textContent.trim())}</span><span class="text-xs text-slate-400 shrink-0">${pg}쪽</span></button>`;
+    }).join('') : '<p class="text-xs text-slate-400 px-3 py-2">제목(H1~H3)이 없어요. 스타일 변경에서 제목을 지정하면 여기에 목차로 나타나요.</p>';
+    let pages = ''; for (let n = 1; n <= PAGE.count; n++) pages += `<button onclick="gotoPage(${n})" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-sm">${n}쪽</button>`;
+    $id('outline-pages').innerHTML = pages;
+    const modal = $id('modal-outline'); if (modal.classList.contains('hidden')) toggleModal('modal-outline');
+}
+function jumpToHeading(i) {
+    const hs = [...$id('editor').querySelectorAll('h1,h2,h3')].filter((h) => h.textContent.replaceAll(ZERO_WIDTH_SPACE, '').trim());
+    const h = hs[i]; if (!h) return;
+    closeModal('modal-outline');
+    h.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    const r = document.createRange(); r.selectNodeContents(h); r.collapse(true);
+    $id('editor').focus({ preventScroll: true }); const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+}
+
+/* ---------- 집중 모드 ---------- */
+function toggleFocusMode() {
+    openEditorView();
+    const on = document.body.classList.toggle('focus-mode');
+    schedulePageLayout();
+    if (on) { $id('editor').focus({ preventScroll: true }); showToast('🎯 집중 모드: Esc 키로 나가요.'); }
+}
+
+/* ---------- 전체 백업 파일(내려받기 / 복원) : 브라우저가 지워져도 파일은 남아요 ---------- */
+async function exportAllDocs() {
+    await flushPendingSave();
+    if (currentDocId && $id('editor').offsetParent !== null) await autoSaveToLocalStorage({ immediate: true });
+    const docs = docsCache.map((d) => ({ id: d.id, title: d.title, content: d.content, updatedAt: d.updatedAt }));
+    if (!docs.length) { showToast('저장된 문서가 없어요.'); return; }
+    const d = new Date(), pad = (n) => String(n).padStart(2, '0');
+    const rnd = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0');   // 날짜 뒤에 붙는 무작위 6자리 숫자
+    const name = `폰트_전체백업_${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}_${rnd}.json`;
+    downloadFile(name, JSON.stringify({ app: 'font-editor', version: 1, exportedAt: d.toISOString(), docs }), 'application/json');
+}
+async function importAllDocsFromText(text) {
+    let data; try { data = JSON.parse(text); } catch (e) { return { ok: false, msg: '백업 파일이 아니에요.' }; }
+    if (!data || data.app !== 'font-editor' || !Array.isArray(data.docs)) return { ok: false, msg: '폰트 에디터 백업 파일이 아니에요.' };
+    let added = 0, copied = 0;
+    for (const raw of data.docs) {
+        if (!raw || typeof raw.content !== 'string') continue;
+        const doc = { id: String(raw.id || 'doc_' + Date.now() + '_' + added), title: String(raw.title || '제목 없는 문서'), content: SANITIZE.html(raw.content, { strict: false }), updatedAt: raw.updatedAt || new Date().toISOString() };
+        const existing = docsCache.find((x) => x.id === doc.id);
+        if (existing) {
+            if (existing.content === doc.content) continue;            // 똑같으면 건너뜀
+            doc.id = doc.id + '_import' + Date.now() + copied; doc.title += ' (가져옴)'; copied++;   // 다르면 덮어쓰지 않고 복사본으로
+        } else added++;
+        docsCache.push(doc); await writeDoc(doc);
+    }
+    docsCache.sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+    renderRecentDocs();
+    return { ok: true, added, copied };
+}
+function importAllDocs() {
+    const input = document.createElement('input'); input.type = 'file'; input.accept = '.json,application/json';
+    input.onchange = () => {
+        const f = input.files[0]; if (!f) return;
+        const rd = new FileReader();
+        rd.onload = async () => {
+            const res = await importAllDocsFromText(String(rd.result || ''));
+            showToast(res.ok ? `문서 ${res.added}개를 가져왔어요${res.copied ? ` (겹치는 ${res.copied}개는 복사본으로)` : ''}.` : res.msg);
+        };
+        rd.readAsText(f);
+    };
+    input.click();
+}
+
+/* ---------- 서식 정리 ---------- */
+function cleanupDocument() {
+    openEditorView();
+    if (!confirm('여분의 공백, 연속된 빈 줄, 비어 있는 서식을 정리할까요?\n(정리 전 상태는 백업 기록에 남겨요)')) return;
+    Backup.save('서식 정리 전');
+    const ed = $id('editor'); let spaces = 0, blanks = 0, spans = 0;
+    ed.querySelectorAll('mark.find-hit').forEach((m) => m.replaceWith(...m.childNodes));
+    for (const seg of collectSegments(ed)) for (const p of seg.parts) {
+        const nd = p.node.data.replace(/(?<=\S)[ \u00a0]{2,}(?=\S)/g, () => { spaces++; return ' '; });
+        if (nd !== p.node.data) p.node.data = nd;
+    }
+    ed.querySelectorAll('span').forEach((sp) => {
+        if (sp.hasAttribute('data-caret-style')) return;
+        if (!sp.attributes.length) { sp.replaceWith(...sp.childNodes); spans++; }
+        else if (!sp.childNodes.length) { sp.remove(); spans++; }
+    });
+    const isBlank = (el) => el.tagName === 'P' && !el.textContent.replaceAll(ZERO_WIDTH_SPACE, '').trim() && !el.querySelector('img,table,hr,.page-break');
+    let prevBlank = false;
+    for (const el of [...ed.children]) {
+        if (isBlank(el)) { if (prevBlank) { el.remove(); blanks++; } prevBlank = true; } else prevBlank = false;
+    }
+    while (ed.children.length > 1 && isBlank(ed.lastElementChild) && isBlank(ed.lastElementChild.previousElementSibling || document.body)) { ed.lastElementChild.remove(); blanks++; }
+    if (!ed.lastElementChild || ed.lastElementChild.classList.contains('page-break')) ed.insertAdjacentHTML('beforeend', '<p><br></p>');
+    ed.normalize(); commitEditorChange(); scheduleLiveSpell();
+    showToast(`🧹 정리 완료: 공백 ${spaces}곳 · 빈 줄 ${blanks}개 · 빈 서식 ${spans}개`);
+}
+
+/* ---------- 통계 · 목표 ---------- */
+function computeStats() {
+    const ed = $id('editor'), text = (ed.innerText || '').replaceAll(ZERO_WIDTH_SPACE, '').replace(/\n+$/, '');
+    const noSpace = text.replace(/\s/g, '').length;
+    return {
+        chars: text.length, noSpace,
+        words: text.trim() ? text.trim().split(/\s+/).length : 0,
+        sentences: (text.match(/[^.!?。\n]+[.!?。]+/g) || []).length,
+        paragraphs: [...ed.children].filter((c) => /^(P|H[1-6]|LI|BLOCKQUOTE|DIV)$/.test(c.tagName) && c.textContent.replaceAll(ZERO_WIDTH_SPACE, '').trim()).length,
+        minutes: Math.max(noSpace ? 1 : 0, Math.round(noSpace / 500)),       // 한국어 낭독/독서 대략 분당 500자
+        images: ed.querySelectorAll('img').length, tables: ed.querySelectorAll('table').length, pages: PAGE.count,
+    };
+}
+function openStats() {
+    openEditorView(); layoutPagesNow(); renderStats();
+    const modal = $id('modal-stats'); if (modal.classList.contains('hidden')) toggleModal('modal-stats');
+}
+function renderStats() {
+    const st = computeStats(), rows = [['공백 포함 글자 수', st.chars], ['공백 제외 글자 수', st.noSpace], ['단어 수', st.words], ['문장 수', st.sentences],
+        ['문단 수', st.paragraphs], ['쪽 수 (A4)', st.pages], ['사진', st.images], ['표', st.tables], ['예상 읽는 시간', st.minutes ? `약 ${st.minutes}분` : '-']];
+    $id('stats-grid').innerHTML = rows.map(([k, v]) => `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900"><p class="text-xs text-slate-400">${k}</p><p class="font-bold text-lg">${typeof v === 'number' ? v.toLocaleString() : v}</p></div>`).join('');
+    $id('goal-input').value = ADV.goal || '';
+    const pct = ADV.goal ? Math.min(100, Math.round(st.noSpace / ADV.goal * 100)) : 0;
+    $id('goal-bar').style.width = pct + '%';
+    $id('goal-text').textContent = ADV.goal ? `공백 제외 ${st.noSpace.toLocaleString()} / ${ADV.goal.toLocaleString()}자 (${pct}%)${st.noSpace >= ADV.goal ? ' 🎉 목표 달성!' : ''}` : '목표 글자 수(공백 제외)를 정하면 진행 정도를 보여 줘요.';
+}
+function setGoal(v) { ADV.goal = Math.max(0, parseInt(v, 10) || 0); saveAdv(); renderStats(); }
+
+    </script>
+    <!-- 화면 모드 -->
+    <script>
+/* ======================================================================
+   화면 모드: PC / 패드 / 모바일 (자동 감지 + 직접 선택)
+   - 모바일·패드: 도구 패널이 '서랍'으로 바뀌고, 글이 먼저 보여요.
+   - 모바일: 아래쪽에 자주 쓰는 서식 바가 생겨요.
+   ====================================================================== */
+const DEVICE = { pref: 'auto', current: 'pc' };
+const DEVICE_INFO = { pc: ['🖥️', 'PC'], tablet: ['📋', '패드'], mobile: ['📱', '모바일'] };
+const VIEWPORT_DEFAULT = 'width=device-width, initial-scale=1.0';
+
+function detectDevice() {
+    const w = window.innerWidth, ua = navigator.userAgent || '';
+    const phoneUA = /iPhone|iPod|Android.*Mobile|Mobile.*Firefox|Windows Phone/i.test(ua);
+    if (w < 640 || (phoneUA && w < 900)) return 'mobile';        // 폰 (가로로 눕혀도 모바일)
+    if (w < 1100) return 'tablet';                                // 패드, 또는 좁게 줄인 창
+    return 'pc';
+}
+function currentDevice() { return DEVICE.pref === 'auto' ? detectDevice() : DEVICE.pref; }
+
+function setViewport(dev) {
+    // 폰에서 'PC'를 골랐을 때는 PC 폭(1200px)으로 보여 주고, 'PC'가 아니면 기기 폭 그대로 써요. (데스크톱 브라우저는 무시)
+    const meta = document.querySelector('meta[name="viewport"]'); if (!meta) return;
+    const phoneW = Math.min(window.screen?.width || 9999, window.screen?.height || 9999);
+    let content = VIEWPORT_DEFAULT;
+    if (DEVICE.pref === 'pc' && phoneW < 1000) content = 'width=1200';
+    else if (DEVICE.pref === 'tablet' && phoneW < 700) content = 'width=820';
+    if (meta.getAttribute('content') !== content) meta.setAttribute('content', content);
+}
+
+function applyDevice() {
+    const dev = currentDevice(), changed = dev !== DEVICE.current;
+    DEVICE.current = dev;
+    const b = document.body;
+    b.classList.remove('dev-pc', 'dev-tablet', 'dev-mobile'); b.classList.add('dev-' + dev); b.dataset.device = dev;
+    setViewport(dev);
+    if (changed) closeDrawer();
+    document.querySelectorAll('.device-pill').forEach((p) => {
+        p.querySelector('.dp-icon').textContent = DEVICE_INFO[dev][0];
+        p.querySelector('.dp-label').textContent = (DEVICE.pref === 'auto' ? '자동 · ' : '') + DEVICE_INFO[dev][1];
+    });
+    document.querySelectorAll('[data-dev]').forEach((el) => el.classList.toggle('active', el.dataset.dev === DEVICE.pref));
+    const note = $id('dm-auto-note'); if (note) note.textContent = `(지금: ${DEVICE_INFO[dev][1]})`;
+    if (typeof schedulePageLayout === 'function') schedulePageLayout();
+    updateKeyboardOffset();
+}
+function setDevicePref(pref) {
+    DEVICE.pref = ['auto', 'pc', 'tablet', 'mobile'].includes(pref) ? pref : 'auto';
+    try { localStorage.setItem('font_device', DEVICE.pref); } catch (e) { /* 무시 */ }
+    hideDeviceMenu(); applyDevice();
+    showToast(DEVICE.pref === 'auto' ? `🔄 자동 감지: 지금은 ${DEVICE_INFO[DEVICE.current][1]} 화면이에요.` : `${DEVICE_INFO[DEVICE.current][0]} ${DEVICE_INFO[DEVICE.current][1]} 화면으로 바꿨어요.`);
+}
+
+/* ---------- 서랍(도구 패널) ---------- */
+function openDrawer() { if (DEVICE.current !== 'pc') document.body.classList.add('drawer-open'); }
+function closeDrawer() { document.body.classList.remove('drawer-open'); }
+function toggleDrawer() { document.body.classList.contains('drawer-open') ? closeDrawer() : openDrawer(); }
+
+/* ---------- 화면 모드 고르는 작은 메뉴 ---------- */
+function openDeviceMenu(btn) {
+    const menu = $id('device-menu'), r = btn.getBoundingClientRect();
+    menu.classList.remove('hidden');
+    menu.style.top = Math.min(window.innerHeight - menu.offsetHeight - 8, r.bottom + 6) + 'px';
+    menu.style.left = Math.max(8, Math.min(window.innerWidth - menu.offsetWidth - 8, r.right - menu.offsetWidth)) + 'px';
+}
+function hideDeviceMenu() { $id('device-menu')?.classList.add('hidden'); }
+
+/* ---------- 가상 키보드가 올라오면 하단 서식 바도 같이 올리기 ---------- */
+function updateKeyboardOffset() {
+    const vv = window.visualViewport; if (!vv) return;
+    const off = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+    document.documentElement.style.setProperty('--kb', off + 'px');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    try { DEVICE.pref = localStorage.getItem('font_device') || 'auto'; } catch (e) { /* 무시 */ }
+    applyDevice();
+    let t = 0; const onResize = () => { clearTimeout(t); t = setTimeout(() => { if (DEVICE.pref === 'auto') applyDevice(); else setViewport(DEVICE.current); }, 150); };
+    window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', onResize);
+    window.visualViewport?.addEventListener('resize', updateKeyboardOffset);
+    window.visualViewport?.addEventListener('scroll', updateKeyboardOffset);
+    document.addEventListener('click', (e) => { if (!e.target.closest('#device-menu, .device-pill')) hideDeviceMenu(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { hideDeviceMenu(); if (document.body.classList.contains('drawer-open')) closeDrawer(); } });
+    // 서랍 안에서 도구를 누르면 서랍을 닫아 글이 보이게 해요 (스위치·입력칸은 제외)
+    document.querySelector('aside')?.addEventListener('click', (e) => {
+        if (!document.body.classList.contains('drawer-open')) return;
+        const btn = e.target.closest('button');
+        if (btn && !btn.matches('.adv-switch, #drawer-close') && !btn.closest('[data-keep-drawer]')) setTimeout(closeDrawer, 120);
+    });
+});
+
+    </script>
 </body></html>
